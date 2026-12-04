@@ -1,0 +1,196 @@
+{
+    "settings": {
+        "days": 7,
+        "initial_budget": 30000,
+        "kitchen_capacity": 100,
+        "menu_limit": 4,
+        "daily_cost": 1500,
+        "repeat_penalty": 100,
+        "purchase_step": 0.5,
+        "seed": 42,
+        "shortage_policy": "lexicographic",
+        "annealing": {
+            "initial_temperature": 1000,
+            "min_temperature": 1e-8,
+            "cooling_rate": 0.97,
+            "iterations": 300
+        }
+    },
+
+    "products": [
+        {
+            "id": "chicken",
+            "name": "Курица",
+            "price": 350,
+            "initial_stock": 3,
+            "holding_cost": 15,
+            "max_stock": 20
+        },
+        {
+            "id": "rice",
+            "name": "Рис",
+            "price": 120,
+            "initial_stock": 3,
+            "holding_cost": 5,
+            "max_stock": 15
+        },
+        {
+            "id": "pasta",
+            "name": "Макароны",
+            "price": 100,
+            "initial_stock": 3,
+            "holding_cost": 5,
+            "max_stock": 15
+        },
+        {
+            "id": "tomatoes",
+            "name": "Томаты",
+            "price": 180,
+            "initial_stock": 2,
+            "holding_cost": 10,
+            "max_stock": 15
+        },
+        {
+            "id": "potatoes",
+            "name": "Картофель",
+            "price": 80,
+            "initial_stock": 4,
+            "holding_cost": 5,
+            "max_stock": 20
+        },
+        {
+            "id": "cheese",
+            "name": "Сыр",
+            "price": 600,
+            "initial_stock": 1,
+            "holding_cost": 20,
+            "max_stock": 10
+        }
+    ],
+
+    "dishes": [
+        {
+            "id": "chicken_pasta",
+            "name": "Паста с курицей",
+            "price": 450,
+            "demand": 25,
+            "recipe": {
+                "chicken": 0.15,
+                "pasta": 0.12,
+                "cheese": 0.03
+            }
+        },
+        {
+            "id": "chicken_rice",
+            "name": "Рис с курицей",
+            "price": 390,
+            "demand": 22,
+            "recipe": {
+                "chicken": 0.15,
+                "rice": 0.12
+            }
+        },
+        {
+            "id": "cheese_potatoes",
+            "name": "Картофель с сыром",
+            "price": 290,
+            "demand": 18,
+            "recipe": {
+                "potatoes": 0.25,
+                "cheese": 0.05
+            }
+        },
+        {
+            "id": "tomato_pasta",
+            "name": "Паста с томатами",
+            "price": 320,
+            "demand": 20,
+            "recipe": {
+                "pasta": 0.15,
+                "tomatoes": 0.15
+            }
+        },
+        {
+            "id": "chicken_potatoes",
+            "name": "Курица с картофелем",
+            "price": 420,
+            "demand": 24,
+            "recipe": {
+                "chicken": 0.18,
+                "potatoes": 0.20
+            }
+        },
+        {
+            "id": "tomato_salad",
+            "name": "Томатный салат с сыром",
+            "price": 340,
+            "demand": 16,
+            "recipe": {
+                "tomatoes": 0.20,
+                "cheese": 0.06
+            }
+        },
+        {
+            "id": "vegetable_rice",
+            "name": "Рис с овощами",
+            "price": 260,
+            "demand": 17,
+            "recipe": {
+                "rice": 0.12,
+                "tomatoes": 0.12
+            }
+        },
+        {
+            "id": "cheese_pasta",
+            "name": "Паста с сыром",
+            "price": 350,
+            "demand": 21,
+            "recipe": {
+                "pasta": 0.15,
+                "cheese": 0.07
+            }
+        }
+    ],
+
+    "price_scenarios": [
+        {
+            "id": "low_price",
+            "name": "Низкие цены",
+            "probability": 0.25,
+            "multiplier": 0.9
+        },
+        {
+            "id": "normal_price",
+            "name": "Обычные цены",
+            "probability": 0.5,
+            "multiplier": 1.0
+        },
+        {
+            "id": "high_price",
+            "name": "Высокие цены",
+            "probability": 0.25,
+            "multiplier": 1.15
+        }
+    ],
+
+    "demand_scenarios": [
+        {
+            "id": "high_demand",
+            "name": "Высокий спрос",
+            "probability": 0.25,
+            "multiplier": 1.2
+        },
+        {
+            "id": "normal_demand",
+            "name": "Обычный спрос",
+            "probability": 0.5,
+            "multiplier": 1.0
+        },
+        {
+            "id": "low_demand",
+            "name": "Низкий спрос",
+            "probability": 0.25,
+            "multiplier": 0.8
+        }
+    ]
+}
