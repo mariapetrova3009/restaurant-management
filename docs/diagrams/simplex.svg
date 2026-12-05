@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="850" height="1496" viewBox="0 0 850 1496" font-family="Arial, DejaVu Sans, sans-serif" text-anchor="middle" fill="#142634">
+<title>4   Симплекс-метод · производство</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#17334b"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="425" y="35" font-size="29" font-weight="bold">4   Симплекс-метод · производство</text>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="62" width="372" height="42" rx="21"/>
+</g>
+<text x="254" y="89" font-size="18">Начало</text>
+<path d="M254 104V142" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f8fafc" stroke="#17334b" stroke-width="1.6">
+<polygon points="88,142 440,142 420,206 68,206"/>
+</g>
+<text x="254" y="169" font-size="18">Меню, запасы, рецепты, тарифы,</text>
+<text x="254" y="191" font-size="18">цены, сценарии, бюджет хранения</text>
+<path d="M254 206V244" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,293 254,244 440,293 254,342"/>
+</g>
+<text x="254" y="288" font-size="18">Меню, бюджет,</text>
+<text x="254" y="310" font-size="18">запасы верны?</text>
+<path d="M254 342V380" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="282" y="366" font-size="16">Да</text>
+<text x="474" y="285" font-size="16">Нет</text>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="510" y="272" width="310" height="42" rx="21"/>
+</g>
+<text x="665" y="299" font-size="18">Ошибка входных данных</text>
+<path d="M440 293H510" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,429 254,380 440,429 254,478"/>
+</g>
+<text x="254" y="435" font-size="18">Меню пусто?</text>
+<path d="M254 478V516" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="282" y="502" font-size="16">Да</text>
+<text x="46" y="421" font-size="16">Нет</text>
+<path d="M68 429H20V713H254V732" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,565 254,516 440,565 254,614"/>
+</g>
+<text x="254" y="560" font-size="18">Хранение всех</text>
+<text x="254" y="582" font-size="18">запасов по средствам?</text>
+<path d="M254 614V652" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="282" y="638" font-size="16">Да</text>
+<text x="474" y="557" font-size="16">Нет</text>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="510" y="544" width="310" height="42" rx="21"/>
+</g>
+<text x="665" y="571" font-size="18">ЛП несовместна</text>
+<path d="M440 565H510" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="652" width="372" height="42" rx="0"/>
+</g>
+<text x="254" y="679" font-size="18">Задать пустой план и расходы</text>
+<circle cx="480" cy="673" r="16" stroke="#17334b" stroke-width="1.6" fill="#e8f0f7"/>
+<text x="480" y="679" font-size="16">7</text>
+<circle cx="480" cy="1315" r="16" stroke="#17334b" stroke-width="1.6" fill="#e8f0f7"/>
+<text x="480" y="1321" font-size="16">7</text>
+<path d="M440 673H464" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M464 1315H254" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="732" width="372" height="64" rx="0"/>
+</g>
+<text x="254" y="759" font-size="18">Выпуск x ≥ 0, продажи y ≥ 0</text>
+<text x="254" y="781" font-size="18">Максимум выручки и экономии</text>
+<path d="M254 796V834" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="834" width="372" height="64" rx="0"/>
+</g>
+<text x="254" y="861" font-size="18">Ограничить расход и выпуск,</text>
+<text x="254" y="883" font-size="18">продажи — выпуском и спросом</text>
+<path d="M254 898V936" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,985 254,936 440,985 254,1034"/>
+</g>
+<text x="254" y="991" font-size="18">Бюджет конечен?</text>
+<path d="M254 1034V1072" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="226" y="1058" font-size="16">Нет</text>
+<text x="474" y="977" font-size="16">Да</text>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="510" y="953" width="310" height="64" rx="0"/>
+</g>
+<text x="665" y="980" font-size="18">Включить ограничение</text>
+<text x="665" y="1002" font-size="18">стоимости хранения в ЛП</text>
+<path d="M440 985H510" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M665 1017V1053H254" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<a href="simplex-lp.svg" xlink:href="simplex-lp.svg">
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="1072" width="372" height="42" rx="0"/>
+<path d="M80 1072V1114M428 1072V1114"/>
+</g>
+<text x="254" y="1099" font-size="18">4.1   Решить непрерывную задачу</text>
+</a>
+<path d="M254 1114V1152" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="1152" width="372" height="64" rx="0"/>
+</g>
+<text x="254" y="1179" font-size="18">Выделить выпуск, вычесть из цели</text>
+<text x="254" y="1201" font-size="18">хранение начальных запасов</text>
+<path d="M254 1216V1254" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<a href="simplex-integer.svg" xlink:href="simplex-integer.svg">
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="1254" width="372" height="42" rx="0"/>
+<path d="M80 1254V1296M428 1254V1296"/>
+</g>
+<text x="254" y="1281" font-size="18">4.4   Подобрать целые порции</text>
+</a>
+<path d="M254 1296V1334" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f8fafc" stroke="#17334b" stroke-width="1.6">
+<polygon points="88,1334 440,1334 420,1398 68,1398"/>
+</g>
+<text x="254" y="1361" font-size="18">Порции, остатки, выручка,</text>
+<text x="254" y="1383" font-size="18">хранение, разрыв и статус</text>
+<path d="M254 1398V1436" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="1436" width="372" height="42" rx="21"/>
+</g>
+<text x="254" y="1463" font-size="18">Возврат</text></svg>

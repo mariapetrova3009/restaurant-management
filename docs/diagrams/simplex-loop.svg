@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="850" height="1234" viewBox="0 0 850 1234" font-family="Arial, DejaVu Sans, sans-serif" text-anchor="middle" fill="#142634">
+<title>4.3   Симплекс-таблица · обе фазы</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#17334b"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="425" y="35" font-size="29" font-weight="bold">4.3   Симплекс-таблица · обе фазы</text>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="62" width="372" height="42" rx="21"/>
+</g>
+<text x="254" y="89" font-size="18">Вход с общим счётчиком k</text>
+<path d="M254 104V142" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,174 90,142 418,142 440,174 418,206 90,206"/>
+</g>
+<text x="254" y="169" font-size="18">Записать текущее значение цели</text>
+<text x="254" y="191" font-size="18">в начало истории фазы</text>
+<path d="M254 206V244" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,293 254,244 440,293 254,342"/>
+</g>
+<text x="254" y="288" font-size="18">Есть оценка</text>
+<text x="254" y="310" font-size="18">ниже −ε?</text>
+<path d="M254 342V380" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="282" y="366" font-size="16">Да</text>
+<text x="474" y="285" font-size="16">Нет</text>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="510" y="261" width="310" height="64" rx="32"/>
+</g>
+<text x="665" y="288" font-size="18">Оптимум фазы</text>
+<text x="665" y="310" font-size="18">Вернуть k и историю</text>
+<path d="M440 293H510" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,429 254,380 440,429 254,478"/>
+</g>
+<text x="254" y="435" font-size="18">k &lt; L?</text>
+<path d="M254 478V516" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="282" y="502" font-size="16">Да</text>
+<text x="474" y="421" font-size="16">Нет</text>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="510" y="408" width="310" height="42" rx="21"/>
+</g>
+<text x="665" y="435" font-size="18">Лимит итераций</text>
+<path d="M440 429H510" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="516" width="372" height="42" rx="0"/>
+</g>
+<text x="254" y="543" font-size="18">Взять первый такой столбец j</text>
+<path d="M254 558V596" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,645 254,596 440,645 254,694"/>
+</g>
+<text x="254" y="640" font-size="18">Есть строки</text>
+<text x="254" y="662" font-size="18">с элементом &gt; ε?</text>
+<path d="M254 694V732" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="282" y="718" font-size="16">Да</text>
+<text x="474" y="637" font-size="16">Нет</text>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="510" y="624" width="310" height="42" rx="21"/>
+</g>
+<text x="665" y="651" font-size="18">Цель не ограничена сверху</text>
+<path d="M440 645H510" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="732" width="372" height="86" rx="0"/>
+</g>
+<text x="254" y="759" font-size="18">Минимизировать отношение bᵢ к aᵢⱼ</text>
+<text x="254" y="781" font-size="18">При равенстве — меньший базисный</text>
+<text x="254" y="803" font-size="18">индекс</text>
+<path d="M254 818V856" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,905 254,856 440,905 254,954"/>
+</g>
+<text x="254" y="900" font-size="18">Модуль элемента</text>
+<text x="254" y="922" font-size="18">больше ε?</text>
+<path d="M254 954V992" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="282" y="978" font-size="16">Да</text>
+<text x="474" y="897" font-size="16">Нет</text>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="510" y="884" width="310" height="42" rx="21"/>
+</g>
+<text x="665" y="911" font-size="18">Численная ошибка</text>
+<path d="M440 905H510" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="992" width="372" height="64" rx="0"/>
+</g>
+<text x="254" y="1019" font-size="18">Разделить строку на элемент,</text>
+<text x="254" y="1041" font-size="18">занулить столбец в прочих строках</text>
+<path d="M254 1056V1094" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="1094" width="372" height="42" rx="0"/>
+</g>
+<text x="254" y="1121" font-size="18">Ввести j в базис выбранной строки</text>
+<path d="M254 1136V1174" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="1174" width="372" height="42" rx="0"/>
+</g>
+<text x="254" y="1201" font-size="18">Увеличить k, записать цель</text>
+<circle cx="480" cy="1195" r="16" stroke="#17334b" stroke-width="1.6" fill="#e8f0f7"/>
+<text x="480" y="1201" font-size="16">10</text>
+<circle cx="480" cy="225" r="16" stroke="#17334b" stroke-width="1.6" fill="#e8f0f7"/>
+<text x="480" y="231" font-size="16">10</text>
+<path d="M440 1195H464" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M464 225H254" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M440 174H502" stroke="#17334b" stroke-dasharray="6 5" fill="none"/><path d="M518 143H502V205H518" fill="none" stroke="#17334b" stroke-width="1.6"/>
+<text x="674" y="169" font-size="18">Лимит общий для обеих фаз.</text>
+<text x="674" y="191" font-size="18">По умолчанию L = 10 000.</text></svg>

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="850" height="1292" viewBox="0 0 850 1292" font-family="Arial, DejaVu Sans, sans-serif" text-anchor="middle" fill="#142634">
+<title>4.4   Целые порции · выбор плана</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#17334b"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="425" y="35" font-size="29" font-weight="bold">4.4   Целые порции · выбор плана</text>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="62" width="372" height="42" rx="21"/>
+</g>
+<text x="254" y="89" font-size="18">Вход с непрерывным выпуском</text>
+<path d="M254 104V142" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,174 90,142 418,142 440,174 418,206 90,206"/>
+</g>
+<text x="254" y="169" font-size="18">Округлить вниз, до ближайшего</text>
+<text x="254" y="191" font-size="18">и вверх. Убрать повторы</text>
+<path d="M254 206V244" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,293 254,244 440,293 254,342"/>
+</g>
+<text x="254" y="299" font-size="18">Есть ещё старт?</text>
+<path d="M254 342V380" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="282" y="366" font-size="16">Да</text>
+<text x="46" y="285" font-size="16">Нет</text>
+<path d="M68 293H20V657H254V676" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<a href="simplex-search.svg" xlink:href="simplex-search.svg">
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="380" width="372" height="42" rx="0"/>
+<path d="M80 380V422M428 380V422"/>
+</g>
+<text x="254" y="407" font-size="18">4.5   Восстановить и улучшить план</text>
+</a>
+<path d="M254 422V460" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,509 254,460 440,509 254,558"/>
+</g>
+<text x="254" y="504" font-size="18">План первый</text>
+<text x="254" y="526" font-size="18">или лучше?</text>
+<path d="M254 558V596" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="226" y="582" font-size="16">Нет</text>
+<text x="474" y="501" font-size="16">Да</text>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="510" y="488" width="310" height="42" rx="0"/>
+</g>
+<text x="665" y="515" font-size="18">Запомнить план и значение</text>
+<path d="M440 509H510" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M665 530V577H254" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="596" width="372" height="42" rx="0"/>
+</g>
+<text x="254" y="623" font-size="18">Перейти к следующему старту</text>
+<circle cx="480" cy="617" r="16" stroke="#17334b" stroke-width="1.6" fill="#e8f0f7"/>
+<text x="480" y="623" font-size="16">11</text>
+<circle cx="480" cy="225" r="16" stroke="#17334b" stroke-width="1.6" fill="#e8f0f7"/>
+<text x="480" y="231" font-size="16">11</text>
+<path d="M440 617H464" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M464 225H254" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,725 254,676 440,725 254,774"/>
+</g>
+<text x="254" y="731" font-size="18">Найден план?</text>
+<path d="M254 774V812" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="282" y="798" font-size="16">Да</text>
+<text x="474" y="717" font-size="16">Нет</text>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="510" y="704" width="310" height="42" rx="21"/>
+</g>
+<text x="665" y="731" font-size="18">Целый план не найден</text>
+<path d="M440 725H510" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="812" width="372" height="64" rx="0"/>
+</g>
+<text x="254" y="839" font-size="18">Пересчитать остатки, выручку,</text>
+<text x="254" y="861" font-size="18">хранение и итоговую оценку</text>
+<path d="M254 876V914" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="914" width="372" height="42" rx="0"/>
+</g>
+<text x="254" y="941" font-size="18">Разрыв = оценка ЛП − оценка плана</text>
+<path d="M254 956V994" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,1043 254,994 440,1043 254,1092"/>
+</g>
+<text x="254" y="1049" font-size="18">Разрыв ≥ −10⁻⁶?</text>
+<path d="M254 1092V1130" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="282" y="1116" font-size="16">Да</text>
+<text x="474" y="1035" font-size="16">Нет</text>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="510" y="1022" width="310" height="42" rx="21"/>
+</g>
+<text x="665" y="1049" font-size="18">Численная ошибка</text>
+<path d="M440 1043H510" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="1130" width="372" height="64" rx="0"/>
+</g>
+<text x="254" y="1157" font-size="18">Ограничить разрыв снизу нулём,</text>
+<text x="254" y="1179" font-size="18">найти процент и статус</text>
+<path d="M254 1194V1232" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="1232" width="372" height="42" rx="21"/>
+</g>
+<text x="254" y="1259" font-size="18">Вернуть план и показатели</text>
+<path d="M440 1253H502" stroke="#17334b" stroke-dasharray="6 5" fill="none"/><path d="M518 1222H502V1284H518" fill="none" stroke="#17334b" stroke-width="1.6"/>
+<text x="674" y="1248" font-size="18">Статус optimal при разрыве</text>
+<text x="674" y="1270" font-size="18">до 10⁻⁶, иначе heuristic.</text></svg>

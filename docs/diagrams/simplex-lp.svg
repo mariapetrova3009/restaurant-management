@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="850" height="1530" viewBox="0 0 850 1530" font-family="Arial, DejaVu Sans, sans-serif" text-anchor="middle" fill="#142634">
+<title>4.1   Линейная задача · выбор базиса</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#17334b"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="425" y="35" font-size="29" font-weight="bold">4.1   Линейная задача · выбор базиса</text>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="62" width="372" height="42" rx="21"/>
+</g>
+<text x="254" y="89" font-size="18">Начало решения</text>
+<path d="M254 104V142" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f8fafc" stroke="#17334b" stroke-width="1.6">
+<polygon points="88,142 440,142 420,206 68,206"/>
+</g>
+<text x="254" y="169" font-size="18">Цель c, матрица A, правые части b,</text>
+<text x="254" y="191" font-size="18">знаки, допуск ε и лимит L</text>
+<path d="M254 206V244" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,293 254,244 440,293 254,342"/>
+</g>
+<text x="254" y="299" font-size="18">Вход корректен?</text>
+<path d="M254 342V380" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="282" y="366" font-size="16">Да</text>
+<text x="474" y="285" font-size="16">Нет</text>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="510" y="272" width="310" height="42" rx="21"/>
+</g>
+<text x="665" y="299" font-size="18">Ошибка входных данных</text>
+<path d="M440 293H510" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,429 254,380 440,429 254,478"/>
+</g>
+<text x="254" y="424" font-size="18">Все знаки ≤</text>
+<text x="254" y="446" font-size="18">и b ≥ −ε?</text>
+<path d="M254 478V516" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="282" y="502" font-size="16">Нет</text>
+<text x="474" y="421" font-size="16">Да</text>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<polygon points="510,429 532,397 798,397 820,429 798,461 532,461"/>
+</g>
+<text x="665" y="424" font-size="18">Обнулить малые минусы b</text>
+<text x="665" y="446" font-size="18">Базис добавочных, цель −c</text>
+<path d="M440 429H510" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M665 461V815H254" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<a href="simplex-phase.svg" xlink:href="simplex-phase.svg">
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="516" width="372" height="42" rx="0"/>
+<path d="M80 516V558M428 516V558"/>
+</g>
+<text x="254" y="543" font-size="18">4.2   Фаза I и очистка базиса</text>
+</a>
+<path d="M254 558V596" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,645 254,596 440,645 254,694"/>
+</g>
+<text x="254" y="651" font-size="18">Остались строки?</text>
+<path d="M254 694V732" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="282" y="718" font-size="16">Да</text>
+<text x="46" y="637" font-size="16">Нет</text>
+<path d="M68 645H20V997H254V1016" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="732" width="372" height="64" rx="0"/>
+</g>
+<text x="254" y="759" font-size="18">Восстановить строку −c,</text>
+<text x="254" y="781" font-size="18">исключить базисные переменные</text>
+<path d="M254 796V834" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<a href="simplex-loop.svg" xlink:href="simplex-loop.svg">
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="834" width="372" height="42" rx="0"/>
+<path d="M80 834V876M428 834V876"/>
+</g>
+<text x="254" y="861" font-size="18">4.3   Основной цикл по исходной цели</text>
+</a>
+<path d="M254 876V914" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="914" width="372" height="64" rx="0"/>
+</g>
+<text x="254" y="941" font-size="18">Прочесть базисные значения,</text>
+<text x="254" y="963" font-size="18">обнулить малые и отрицательные</text>
+<circle cx="480" cy="946" r="16" stroke="#17334b" stroke-width="1.6" fill="#e8f0f7"/>
+<text x="480" y="952" font-size="16">8</text>
+<circle cx="480" cy="1213" r="16" stroke="#17334b" stroke-width="1.6" fill="#e8f0f7"/>
+<text x="480" y="1219" font-size="16">8</text>
+<path d="M440 946H464" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M464 1213H254" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,1065 254,1016 440,1065 254,1114"/>
+</g>
+<text x="254" y="1071" font-size="18">Есть cⱼ &gt; ε?</text>
+<path d="M254 1114V1152" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="282" y="1138" font-size="16">Нет</text>
+<text x="474" y="1057" font-size="16">Да</text>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="510" y="1044" width="310" height="42" rx="21"/>
+</g>
+<text x="665" y="1071" font-size="18">Цель не ограничена сверху</text>
+<path d="M440 1065H510" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="1152" width="372" height="42" rx="0"/>
+</g>
+<text x="254" y="1179" font-size="18">Взять нулевой вектор</text>
+<path d="M254 1194V1232" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,1281 254,1232 440,1281 254,1330"/>
+</g>
+<text x="254" y="1276" font-size="18">Проверка ЛП</text>
+<text x="254" y="1298" font-size="18">пройдена?</text>
+<path d="M254 1330V1368" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="282" y="1354" font-size="16">Да</text>
+<text x="474" y="1273" font-size="16">Нет</text>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="510" y="1260" width="310" height="42" rx="21"/>
+</g>
+<text x="665" y="1287" font-size="18">Численная ошибка</text>
+<path d="M440 1281H510" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f8fafc" stroke="#17334b" stroke-width="1.6">
+<polygon points="88,1368 440,1368 420,1432 68,1432"/>
+</g>
+<text x="254" y="1395" font-size="18">Непрерывный план, цель,</text>
+<text x="254" y="1417" font-size="18">итерации и история</text>
+<path d="M254 1432V1470" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="1470" width="372" height="42" rx="21"/>
+</g>
+<text x="254" y="1497" font-size="18">Возврат</text></svg>
