@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="850" height="1234" viewBox="0 0 850 1234" font-family="Arial, DejaVu Sans, sans-serif" text-anchor="middle" fill="#142634">
+<title>2.1   Точный расчёт · состояние V(t, s)</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#17334b"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="425" y="35" font-size="29" font-weight="bold">2.1   Точный расчёт · состояние V(t, s)</text>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="62" width="372" height="42" rx="21"/>
+</g>
+<text x="254" y="89" font-size="18">Вызов для дня t и запаса s</text>
+<path d="M254 104V142" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,191 254,142 440,191 254,240"/>
+</g>
+<text x="254" y="197" font-size="18">Ответ в кеше?</text>
+<path d="M254 240V278" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="282" y="264" font-size="16">Нет</text>
+<text x="474" y="183" font-size="16">Да</text>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="510" y="170" width="310" height="42" rx="21"/>
+</g>
+<text x="665" y="197" font-size="18">Вернуть пару из кеша</text>
+<path d="M440 191H510" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,327 254,278 440,327 254,376"/>
+</g>
+<text x="254" y="333" font-size="18">Горизонт пройден?</text>
+<path d="M254 376V414" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="282" y="400" font-size="16">Нет</text>
+<text x="474" y="319" font-size="16">Да</text>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="510" y="306" width="310" height="42" rx="21"/>
+</g>
+<text x="665" y="333" font-size="18">Сохранить и вернуть (0, 0)</text>
+<path d="M440 327H510" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,446 90,414 418,414 440,446 418,478 90,478"/>
+</g>
+<text x="254" y="441" font-size="18">Начать с нуля упаковок</text>
+<text x="254" y="463" font-size="18">Лучший вариант ещё не задан</text>
+<path d="M254 478V516" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,565 254,516 440,565 254,614"/>
+</g>
+<text x="254" y="549" font-size="18">Есть объём</text>
+<text x="254" y="571" font-size="18">в пределах</text>
+<text x="254" y="593" font-size="18">ёмкости?</text>
+<path d="M254 614V652" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="282" y="638" font-size="16">Да</text>
+<text x="474" y="557" font-size="16">Нет</text>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="510" y="533" width="310" height="64" rx="32"/>
+</g>
+<text x="665" y="560" font-size="18">Пересчитать выбранную пару,</text>
+<text x="665" y="582" font-size="18">сохранить в кеше и вернуть</text>
+<path d="M440 565H510" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="652" width="372" height="64" rx="0"/>
+</g>
+<text x="254" y="679" font-size="18">Запас с закупкой A = s + u</text>
+<text x="254" y="701" font-size="18">Покрытие = min(A, потребность)</text>
+<path d="M254 716V754" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="754" width="372" height="64" rx="0"/>
+</g>
+<text x="254" y="781" font-size="18">Найти дефицит и остаток r,</text>
+<text x="254" y="803" font-size="18">стоимость закупки и хранения</text>
+<path d="M254 818V856" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<a href="bellman-state.svg" xlink:href="bellman-state.svg">
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="856" width="372" height="42" rx="0"/>
+<path d="M80 856V898M428 856V898"/>
+</g>
+<text x="254" y="883" font-size="18">2.1   Получить V(t + 1, r)</text>
+</a>
+<path d="M254 898V936" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="936" width="372" height="64" rx="0"/>
+</g>
+<text x="254" y="963" font-size="18">Сложить дефициты и затраты</text>
+<text x="254" y="985" font-size="18">с соответствующими будущими</text>
+<path d="M254 1000V1038" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,1087 254,1038 440,1087 254,1136"/>
+</g>
+<text x="254" y="1082" font-size="18">Первый вариант</text>
+<text x="254" y="1104" font-size="18">или лучше?</text>
+<path d="M254 1136V1174" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="226" y="1160" font-size="16">Нет</text>
+<text x="474" y="1079" font-size="16">Да</text>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="510" y="1055" width="310" height="64" rx="0"/>
+</g>
+<text x="665" y="1082" font-size="18">Запомнить оценку и закупку</text>
+<text x="665" y="1104" font-size="18">для состояния (t, s)</text>
+<path d="M440 1087H510" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M665 1119V1155H254" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="1174" width="372" height="42" rx="0"/>
+</g>
+<text x="254" y="1201" font-size="18">Перейти к следующему объёму</text>
+<circle cx="480" cy="1195" r="16" stroke="#17334b" stroke-width="1.6" fill="#e8f0f7"/>
+<text x="480" y="1201" font-size="16">3</text>
+<circle cx="480" cy="497" r="16" stroke="#17334b" stroke-width="1.6" fill="#e8f0f7"/>
+<text x="480" y="503" font-size="16">3</text>
+<path d="M440 1195H464" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M464 497H254" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M440 968H502" stroke="#17334b" stroke-dasharray="6 5" fill="none"/><path d="M518 937H502V999H518" fill="none" stroke="#17334b" stroke-width="1.6"/>
+<text x="674" y="963" font-size="18">Сначала минимум дефицита,</text>
+<text x="674" y="985" font-size="18">при равенстве — затрат.</text></svg>

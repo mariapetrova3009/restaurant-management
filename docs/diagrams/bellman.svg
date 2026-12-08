@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="850" height="1304" viewBox="0 0 850 1304" font-family="Arial, DejaVu Sans, sans-serif" text-anchor="middle" fill="#142634">
+<title>2   Метод Беллмана · план закупок</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#17334b"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="425" y="35" font-size="29" font-weight="bold">2   Метод Беллмана · план закупок</text>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="62" width="372" height="42" rx="21"/>
+</g>
+<text x="254" y="89" font-size="18">Начало</text>
+<path d="M254 104V142" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f8fafc" stroke="#17334b" stroke-width="1.6">
+<polygon points="88,142 440,142 420,206 68,206"/>
+</g>
+<text x="254" y="169" font-size="18">Запасы, прогнозы расхода и цен,</text>
+<text x="254" y="191" font-size="18">тарифы, ёмкости, шаг, бюджет</text>
+<path d="M254 206V244" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,276 90,244 418,244 440,276 418,308 90,308"/>
+</g>
+<text x="254" y="271" font-size="18">Задать политику дефицита</text>
+<text x="254" y="293" font-size="18">Начать перебор продуктов</text>
+<path d="M254 308V346" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,395 254,346 440,395 254,444"/>
+</g>
+<text x="254" y="390" font-size="18">Есть следующий</text>
+<text x="254" y="412" font-size="18">продукт?</text>
+<path d="M254 444V482" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="282" y="468" font-size="16">Да</text>
+<text x="46" y="387" font-size="16">Нет</text>
+<path d="M68 395H20V963H254V982" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,531 254,482 440,531 254,580"/>
+</g>
+<text x="254" y="526" font-size="18">Параметры</text>
+<text x="254" y="548" font-size="18">допустимы?</text>
+<path d="M254 580V618" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="282" y="604" font-size="16">Да</text>
+<text x="474" y="523" font-size="16">Нет</text>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="510" y="510" width="310" height="42" rx="21"/>
+</g>
+<text x="665" y="537" font-size="18">Ошибка исходных данных</text>
+<path d="M440 531H510" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="618" width="372" height="64" rx="0"/>
+</g>
+<text x="254" y="645" font-size="18">Перевести массы в граммы,</text>
+<text x="254" y="667" font-size="18">создать таблицу решений</text>
+<path d="M254 682V720" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<a href="bellman-state.svg" xlink:href="bellman-state.svg">
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="720" width="372" height="42" rx="0"/>
+<path d="M80 720V762M428 720V762"/>
+</g>
+<text x="254" y="747" font-size="18">2.1   Найти V(0, начальный запас)</text>
+</a>
+<path d="M254 762V800" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="800" width="372" height="64" rx="0"/>
+</g>
+<text x="254" y="827" font-size="18">По дням прочесть выбор из таблицы,</text>
+<text x="254" y="849" font-size="18">обновляя остаток после покрытия</text>
+<path d="M254 864V902" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="902" width="372" height="42" rx="0"/>
+</g>
+<text x="254" y="929" font-size="18">Сохранить план продукта</text>
+<circle cx="480" cy="923" r="16" stroke="#17334b" stroke-width="1.6" fill="#e8f0f7"/>
+<text x="480" y="929" font-size="16">2</text>
+<circle cx="480" cy="327" r="16" stroke="#17334b" stroke-width="1.6" fill="#e8f0f7"/>
+<text x="480" y="333" font-size="16">2</text>
+<path d="M440 923H464" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M464 327H254" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="982" width="372" height="64" rx="0"/>
+</g>
+<text x="254" y="1009" font-size="18">Собрать закупки первого дня,</text>
+<text x="254" y="1031" font-size="18">суммы затрат, дефицита и состояний</text>
+<path d="M254 1046V1084" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<a href="bellman-budget.svg" xlink:href="bellman-budget.svg">
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="1084" width="372" height="42" rx="0"/>
+<path d="M80 1084V1126M428 1084V1126"/>
+</g>
+<text x="254" y="1111" font-size="18">2.2   Бюджетная эвристика</text>
+</a>
+<path d="M254 1126V1164" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f8fafc" stroke="#17334b" stroke-width="1.6">
+<polygon points="88,1164 440,1164 420,1206 68,1206"/>
+</g>
+<text x="254" y="1191" font-size="18">Скорректированная закупка дня</text>
+<path d="M254 1206V1244" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="1244" width="372" height="42" rx="21"/>
+</g>
+<text x="254" y="1271" font-size="18">Возврат</text></svg>
