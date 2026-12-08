@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="850" height="1404" viewBox="0 0 850 1404" font-family="Arial, DejaVu Sans, sans-serif" text-anchor="middle" fill="#142634">
+<title>3.2   Отжиг · один шаг поиска</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#17334b"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="425" y="35" font-size="29" font-weight="bold">3.2   Отжиг · один шаг поиска</text>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="62" width="372" height="42" rx="21"/>
+</g>
+<text x="254" y="89" font-size="18">Начало шага</text>
+<path d="M254 104V142" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="142" width="372" height="64" rx="0"/>
+</g>
+<text x="254" y="169" font-size="18">Случайно добавить, убрать</text>
+<text x="254" y="191" font-size="18">или заменить блюдо</text>
+<path d="M254 206V244" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<a href="annealing-score.svg" xlink:href="annealing-score.svg">
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="244" width="372" height="42" rx="0"/>
+<path d="M80 244V286M428 244V286"/>
+</g>
+<text x="254" y="271" font-size="18">3.1   Оценить соседнее меню</text>
+</a>
+<path d="M254 286V324" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="324" width="372" height="64" rx="0"/>
+</g>
+<text x="254" y="351" font-size="18">Учесть шаг, сбросить признак</text>
+<text x="254" y="373" font-size="18">улучшения рекорда</text>
+<path d="M254 388V426" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,475 254,426 440,475 254,524"/>
+</g>
+<text x="254" y="481" font-size="18">Есть оценка?</text>
+<path d="M254 524V562" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="282" y="548" font-size="16">Да</text>
+<text x="46" y="467" font-size="16">Нет</text>
+<path d="M68 475H20V1121H254" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="562" width="372" height="64" rx="0"/>
+</g>
+<text x="254" y="589" font-size="18">Найти Δ = F соседа − F текущего</text>
+<text x="254" y="611" font-size="18">и вероятность принятия P</text>
+<path d="M254 626V664" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,713 254,664 440,713 254,762"/>
+</g>
+<text x="254" y="719" font-size="18">P ≥ 1 или U &lt; P?</text>
+<path d="M254 762V800" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="282" y="786" font-size="16">Да</text>
+<text x="46" y="705" font-size="16">Нет</text>
+<path d="M68 713H20" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="800" width="372" height="64" rx="0"/>
+</g>
+<text x="254" y="827" font-size="18">Принять соседа, при Δ &lt; 0</text>
+<text x="254" y="849" font-size="18">учесть принятое ухудшение</text>
+<path d="M254 864V902" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,951 254,902 440,951 254,1000"/>
+</g>
+<text x="254" y="946" font-size="18">Оценка выше</text>
+<text x="254" y="968" font-size="18">рекорда?</text>
+<path d="M254 1000V1038" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="282" y="1024" font-size="16">Да</text>
+<text x="46" y="943" font-size="16">Нет</text>
+<path d="M68 951H20" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="1038" width="372" height="64" rx="0"/>
+</g>
+<text x="254" y="1065" font-size="18">Запомнить новое лучшее меню</text>
+<text x="254" y="1087" font-size="18">и отметить улучшение</text>
+<path d="M254 1102V1140" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="1140" width="372" height="64" rx="0"/>
+</g>
+<text x="254" y="1167" font-size="18">При рекорде обнулить простой,</text>
+<text x="254" y="1189" font-size="18">иначе увеличить на единицу</text>
+<path d="M254 1204V1242" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="1242" width="372" height="64" rx="0"/>
+</g>
+<text x="254" y="1269" font-size="18">Записать рекорд в историю</text>
+<text x="254" y="1291" font-size="18">T ← αT</text>
+<path d="M254 1306V1344" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="1344" width="372" height="42" rx="21"/>
+</g>
+<text x="254" y="1371" font-size="18">Возврат</text>
+<path d="M440 594H502" stroke="#17334b" stroke-dasharray="6 5" fill="none"/><path d="M518 563H502V625H518" fill="none" stroke="#17334b" stroke-width="1.6"/>
+<text x="674" y="589" font-size="18">При Δ ≥ 0 вероятность равна 1.</text>
+<text x="674" y="611" font-size="18">Иначе P = exp(Δ ÷ T) с отсечкой.</text>
+<path d="M440 1172H502" stroke="#17334b" stroke-dasharray="6 5" fill="none"/><path d="M518 1141H502V1203H518" fill="none" stroke="#17334b" stroke-width="1.6"/>
+<text x="674" y="1167" font-size="18">При отказе текущее меню</text>
+<text x="674" y="1189" font-size="18">не меняется.</text></svg>

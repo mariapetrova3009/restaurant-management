@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="850" height="1054" viewBox="0 0 850 1054" font-family="Arial, DejaVu Sans, sans-serif" text-anchor="middle" fill="#142634">
+<title>3.1   Оценка меню · кеш и производство</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#17334b"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="425" y="35" font-size="29" font-weight="bold">3.1   Оценка меню · кеш и производство</text>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="62" width="372" height="42" rx="21"/>
+</g>
+<text x="254" y="89" font-size="18">Оценка в цикле отжига</text>
+<path d="M254 104V142" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,191 254,142 440,191 254,240"/>
+</g>
+<text x="254" y="197" font-size="18">Ключ в кеше?</text>
+<path d="M254 240V278" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="282" y="264" font-size="16">Нет</text>
+<text x="474" y="183" font-size="16">Да</text>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="510" y="159" width="310" height="64" rx="32"/>
+</g>
+<text x="665" y="186" font-size="18">Учесть попадание</text>
+<text x="665" y="208" font-size="18">Вернуть запись</text>
+<path d="M440 191H510" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="278" width="372" height="64" rx="0"/>
+</g>
+<text x="254" y="305" font-size="18">Вычислить штраф за повторы</text>
+<text x="254" y="327" font-size="18">и вычесть из заданного бюджета</text>
+<path d="M254 342V380" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,429 254,380 440,429 254,478"/>
+</g>
+<text x="254" y="424" font-size="18">Бюджет задан</text>
+<text x="254" y="446" font-size="18">и стал меньше 0?</text>
+<path d="M254 478V516" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="282" y="502" font-size="16">Нет</text>
+<text x="46" y="421" font-size="16">Да</text>
+<path d="M68 429H20V815H254V834" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<a href="simplex.svg" xlink:href="simplex.svg">
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="516" width="372" height="64" rx="0"/>
+<path d="M80 516V580M428 516V580"/>
+</g>
+<text x="254" y="543" font-size="18">4   Производство по сценариям</text>
+<text x="254" y="565" font-size="18">Симплекс и целые порции</text>
+</a>
+<path d="M254 580V618" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,667 254,618 440,667 254,716"/>
+</g>
+<text x="254" y="662" font-size="18">ЛП несовместна</text>
+<text x="254" y="684" font-size="18">или нет плана?</text>
+<path d="M254 716V754" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="282" y="740" font-size="16">Нет</text>
+<text x="46" y="659" font-size="16">Да</text>
+<path d="M68 667H20" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="754" width="372" height="42" rx="0"/>
+</g>
+<text x="254" y="781" font-size="18">Вычесть штраф из оценки плана</text>
+<circle cx="480" cy="775" r="16" stroke="#17334b" stroke-width="1.6" fill="#e8f0f7"/>
+<text x="480" y="781" font-size="16">6</text>
+<circle cx="480" cy="895" r="16" stroke="#17334b" stroke-width="1.6" fill="#e8f0f7"/>
+<text x="480" y="901" font-size="16">6</text>
+<path d="M440 775H464" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M464 895H254" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="834" width="372" height="42" rx="0"/>
+</g>
+<text x="254" y="861" font-size="18">Присвоить результату None</text>
+<path d="M254 876V914" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="914" width="372" height="42" rx="0"/>
+</g>
+<text x="254" y="941" font-size="18">Сохранить ответ по ключу меню</text>
+<path d="M254 956V994" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="994" width="372" height="42" rx="21"/>
+</g>
+<text x="254" y="1021" font-size="18">Вернуть оценку с планом или None</text></svg>
