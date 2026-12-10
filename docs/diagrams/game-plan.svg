@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="850" height="1282" viewBox="0 0 850 1282" font-family="Arial, DejaVu Sans, sans-serif" text-anchor="middle" fill="#142634">
+<title>1.1   План игрока · от закупок до кухни</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#17334b"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="425" y="35" font-size="29" font-weight="bold">1.1   План игрока · от закупок до кухни</text>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="62" width="372" height="42" rx="21"/>
+</g>
+<text x="254" y="89" font-size="18">Начало планирования</text>
+<path d="M254 104V142" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f8fafc" stroke="#17334b" stroke-width="1.6">
+<polygon points="88,142 440,142 420,184 68,184"/>
+</g>
+<text x="254" y="169" font-size="18">Ввести объёмы закупки</text>
+<path d="M254 184V222" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,271 254,222 440,271 254,320"/>
+</g>
+<text x="254" y="277" font-size="18">Нужна подсказка?</text>
+<path d="M254 320V358" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="226" y="344" font-size="16">Нет</text>
+<text x="474" y="263" font-size="16">Да</text>
+<a href="game-solver.svg" xlink:href="game-solver.svg">
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="510" y="239" width="310" height="64" rx="0"/>
+<path d="M522 239V303M808 239V303"/>
+</g>
+<text x="665" y="266" font-size="18">1.2   Взять закупки</text>
+<text x="665" y="288" font-size="18">из рекомендации дня</text>
+</a>
+<path d="M440 271H510" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M665 303V339H254" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,407 254,358 440,407 254,456"/>
+</g>
+<text x="254" y="402" font-size="18">Хватит на закупку</text>
+<text x="254" y="424" font-size="18">и расход дня?</text>
+<path d="M254 456V494" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="282" y="480" font-size="16">Да</text>
+<text x="46" y="399" font-size="16">Нет</text>
+<path d="M68 407H20V163H78" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f8fafc" stroke="#17334b" stroke-width="1.6">
+<polygon points="88,494 440,494 420,536 68,536"/>
+</g>
+<text x="254" y="521" font-size="18">Выбрать блюда</text>
+<path d="M254 536V574" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,623 254,574 440,623 254,672"/>
+</g>
+<text x="254" y="629" font-size="18">Нужна подсказка?</text>
+<path d="M254 672V710" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="226" y="696" font-size="16">Нет</text>
+<text x="474" y="615" font-size="16">Да</text>
+<a href="annealing.svg" xlink:href="annealing.svg">
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="510" y="591" width="310" height="64" rx="0"/>
+<path d="M522 591V655M808 591V655"/>
+</g>
+<text x="665" y="618" font-size="18">3   Отжиг по запасам</text>
+<text x="665" y="640" font-size="18">с учётом закупки</text>
+</a>
+<path d="M440 623H510" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M665 655V691H254" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f8fafc" stroke="#17334b" stroke-width="1.6">
+<polygon points="88,710 440,710 420,752 68,752"/>
+</g>
+<text x="254" y="737" font-size="18">Задать или изменить порции</text>
+<path d="M254 752V790" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,839 254,790 440,839 254,888"/>
+</g>
+<text x="254" y="845" font-size="18">Нужна подсказка?</text>
+<path d="M254 888V926" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="226" y="912" font-size="16">Нет</text>
+<text x="474" y="831" font-size="16">Да</text>
+<a href="simplex.svg" xlink:href="simplex.svg">
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="510" y="807" width="310" height="64" rx="0"/>
+<path d="M522 807V871M808 807V871"/>
+</g>
+<text x="665" y="834" font-size="18">4   Рассчитать порции</text>
+<text x="665" y="856" font-size="18">для выбранного меню</text>
+</a>
+<path d="M440 839H510" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M665 871V907H254" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="926" width="372" height="42" rx="0"/>
+</g>
+<text x="254" y="953" font-size="18">Подтвердить завершение дня</text>
+<path d="M254 968V1006" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,1055 254,1006 440,1055 254,1104"/>
+</g>
+<text x="254" y="1050" font-size="18">План и расходы</text>
+<text x="254" y="1072" font-size="18">допустимы?</text>
+<path d="M254 1104V1142" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="282" y="1128" font-size="16">Да</text>
+<text x="46" y="1047" font-size="16">Нет</text>
+<path d="M68 1055H20V731H78" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f8fafc" stroke="#17334b" stroke-width="1.6">
+<polygon points="88,1142 440,1142 420,1184 68,1184"/>
+</g>
+<text x="254" y="1169" font-size="18">Передать проверенный план</text>
+<path d="M254 1184V1222" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="1222" width="372" height="42" rx="21"/>
+</g>
+<text x="254" y="1249" font-size="18">Возврат</text>
+<path d="M430 163H502" stroke="#17334b" stroke-dasharray="6 5" fill="none"/><path d="M518 132H502V194H518" fill="none" stroke="#17334b" stroke-width="1.6"/>
+<text x="674" y="158" font-size="18">При нехватке средств игрок</text>
+<text x="674" y="180" font-size="18">видит сообщение об ошибке.</text>
+<path d="M440 1055H502" stroke="#17334b" stroke-dasharray="6 5" fill="none"/><path d="M518 1024H502V1086H518" fill="none" stroke="#17334b" stroke-width="1.6"/>
+<text x="674" y="1050" font-size="18">Ошибка возвращает на кухню.</text>
+<text x="674" y="1072" font-size="18">Можно вернуться к меню.</text></svg>

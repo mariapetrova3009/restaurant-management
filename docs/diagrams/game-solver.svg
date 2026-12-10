@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="850" height="1530" viewBox="0 0 850 1530" font-family="Arial, DejaVu Sans, sans-serif" text-anchor="middle" fill="#142634">
+<title>1.2   Рекомендация дня · расчёт и кеш</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#17334b"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="425" y="35" font-size="29" font-weight="bold">1.2   Рекомендация дня · расчёт и кеш</text>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="62" width="372" height="42" rx="21"/>
+</g>
+<text x="254" y="89" font-size="18">Запрос для текущего дня</text>
+<path d="M254 104V142" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,191 254,142 440,191 254,240"/>
+</g>
+<text x="254" y="186" font-size="18">Есть запись</text>
+<text x="254" y="208" font-size="18">по ключу дня?</text>
+<path d="M254 240V278" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="282" y="264" font-size="16">Нет</text>
+<text x="474" y="183" font-size="16">Да</text>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="510" y="170" width="310" height="42" rx="21"/>
+</g>
+<text x="665" y="197" font-size="18">Вернуть копию из кеша</text>
+<path d="M440 191H510" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,327 254,278 440,327 254,376"/>
+</g>
+<text x="254" y="322" font-size="18">Цены, день и seed</text>
+<text x="254" y="344" font-size="18">корректны?</text>
+<path d="M254 376V414" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="282" y="400" font-size="16">Да</text>
+<text x="474" y="319" font-size="16">Нет</text>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="510" y="306" width="310" height="42" rx="21"/>
+</g>
+<text x="665" y="333" font-size="18">Ошибка данных</text>
+<path d="M440 327H510" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="414" width="372" height="64" rx="0"/>
+</g>
+<text x="254" y="441" font-size="18">Оценить маржу и спрос, отобрать</text>
+<text x="254" y="463" font-size="18">блюда и спрогнозировать расход</text>
+<path d="M254 478V516" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="516" width="372" height="64" rx="0"/>
+</g>
+<text x="254" y="543" font-size="18">Взять цены дня и ожидаемые</text>
+<text x="254" y="565" font-size="18">цены следующих дней</text>
+<path d="M254 580V618" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<a href="bellman.svg" xlink:href="bellman.svg">
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="618" width="372" height="42" rx="0"/>
+<path d="M80 618V660M428 618V660"/>
+</g>
+<text x="254" y="645" font-size="18">2   Беллман и коррекция закупки</text>
+</a>
+<path d="M254 660V698" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="698" width="372" height="64" rx="0"/>
+</g>
+<text x="254" y="725" font-size="18">Прибавить закупку к запасам,</text>
+<text x="254" y="747" font-size="18">вычесть её цену и расход дня</text>
+<path d="M254 762V800" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,849 254,800 440,849 254,898"/>
+</g>
+<text x="254" y="844" font-size="18">Остались деньги</text>
+<text x="254" y="866" font-size="18">или ровно ноль?</text>
+<path d="M254 898V936" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="282" y="922" font-size="16">Да</text>
+<text x="474" y="841" font-size="16">Нет</text>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="510" y="828" width="310" height="42" rx="21"/>
+</g>
+<text x="665" y="855" font-size="18">Ошибка бюджета</text>
+<path d="M440 849H510" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<a href="annealing.svg" xlink:href="annealing.svg">
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="936" width="372" height="42" rx="0"/>
+<path d="M80 936V978M428 936V978"/>
+</g>
+<text x="254" y="963" font-size="18">3   Подбор меню и порций</text>
+</a>
+<path d="M254 978V1016" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,1065 254,1016 440,1065 254,1114"/>
+</g>
+<text x="254" y="1060" font-size="18">Поиск не дал</text>
+<text x="254" y="1082" font-size="18">решения?</text>
+<path d="M254 1114V1152" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="226" y="1138" font-size="16">Нет</text>
+<text x="474" y="1057" font-size="16">Да</text>
+<a href="annealing-score.svg" xlink:href="annealing-score.svg">
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="510" y="1033" width="310" height="64" rx="0"/>
+<path d="M522 1033V1097M808 1033V1097"/>
+</g>
+<text x="665" y="1060" font-size="18">3.1   Оценить пустое меню</text>
+<text x="665" y="1082" font-size="18">Отказ ведёт к исключению</text>
+</a>
+<path d="M440 1065H510" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M665 1097V1133H254" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="1152" width="372" height="42" rx="0"/>
+</g>
+<text x="254" y="1179" font-size="18">Рассчитать остатки и расходы</text>
+<path d="M254 1194V1232" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,1281 254,1232 440,1281 254,1330"/>
+</g>
+<text x="254" y="1276" font-size="18">План допустим</text>
+<text x="254" y="1298" font-size="18">и по средствам?</text>
+<path d="M254 1330V1368" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="282" y="1354" font-size="16">Да</text>
+<text x="474" y="1273" font-size="16">Нет</text>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="510" y="1260" width="310" height="42" rx="21"/>
+</g>
+<text x="665" y="1287" font-size="18">Ошибка плана</text>
+<path d="M440 1281H510" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="1368" width="372" height="64" rx="0"/>
+</g>
+<text x="254" y="1395" font-size="18">Вычислить ожидаемую прибыль,</text>
+<text x="254" y="1417" font-size="18">сохранить результат в кеше</text>
+<path d="M254 1432V1470" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="1470" width="372" height="42" rx="21"/>
+</g>
+<text x="254" y="1497" font-size="18">Вернуть копию рекомендации</text>
+<path d="M440 446H502" stroke="#17334b" stroke-dasharray="6 5" fill="none"/><path d="M518 415H502V477H518" fill="none" stroke="#17334b" stroke-width="1.6"/>
+<text x="674" y="441" font-size="18">Один прогноз расхода на все</text>
+<text x="674" y="463" font-size="18">оставшиеся дни.</text></svg>
