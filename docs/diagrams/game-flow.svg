@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="850" height="1428" viewBox="0 0 850 1428" font-family="Arial, DejaVu Sans, sans-serif" text-anchor="middle" fill="#142634">
+<title>1   Restaurant Tycoon · игровой цикл</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#17334b"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="425" y="35" font-size="29" font-weight="bold">1   Restaurant Tycoon · игровой цикл</text>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="62" width="372" height="42" rx="21"/>
+</g>
+<text x="254" y="89" font-size="18">Начало партии</text>
+<path d="M254 104V142" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f8fafc" stroke="#17334b" stroke-width="1.6">
+<polygon points="88,142 440,142 420,184 68,184"/>
+</g>
+<text x="254" y="169" font-size="18">Прочитать restaurant.json</text>
+<path d="M254 184V222" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,271 254,222 440,271 254,320"/>
+</g>
+<text x="254" y="266" font-size="18">Данные и seed</text>
+<text x="254" y="288" font-size="18">корректны?</text>
+<path d="M254 320V358" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="282" y="344" font-size="16">Да</text>
+<text x="474" y="263" font-size="16">Нет</text>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="510" y="239" width="310" height="64" rx="32"/>
+</g>
+<text x="665" y="266" font-size="18">Ошибка загрузки</text>
+<text x="665" y="288" font-size="18">или проверки</text>
+<path d="M440 271H510" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,390 90,358 418,358 440,390 418,422 90,422"/>
+</g>
+<text x="254" y="385" font-size="18">День 1, бюджет, запасы, история</text>
+<text x="254" y="407" font-size="18">Генераторы цен и спроса</text>
+<path d="M254 422V460" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f1f5f8" stroke="#17334b" stroke-width="1.6">
+<polygon points="68,509 254,460 440,509 254,558"/>
+</g>
+<text x="254" y="504" font-size="18">Остались дни</text>
+<text x="254" y="526" font-size="18">и хватит средств?</text>
+<path d="M254 558V596" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="282" y="582" font-size="16">Да</text>
+<text x="474" y="501" font-size="16">Нет</text>
+<g fill="#f8fafc" stroke="#17334b" stroke-width="1.6">
+<polygon points="530,488 820,488 800,530 510,530"/>
+</g>
+<text x="665" y="515" font-size="18">Вывести итоги партии</text>
+<path d="M440 509H520" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#e8f0f7" stroke="#17334b" stroke-width="1.6">
+<rect x="550" y="583" width="230" height="42" rx="21"/>
+</g>
+<text x="665" y="610" font-size="18">Конец партии</text>
+<path d="M665 530V583" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="596" width="372" height="64" rx="0"/>
+</g>
+<text x="254" y="623" font-size="18">Выбрать сценарий цен и цены,</text>
+<text x="254" y="645" font-size="18">независимо — скрытый спрос</text>
+<path d="M254 660V698" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="#f8fafc" stroke="#17334b" stroke-width="1.6">
+<polygon points="88,698 440,698 420,740 68,740"/>
+</g>
+<text x="254" y="725" font-size="18">Показать сегодняшние цены</text>
+<path d="M254 740V778" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<a href="game-plan.svg" xlink:href="game-plan.svg">
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="778" width="372" height="42" rx="0"/>
+<path d="M80 778V820M428 778V820"/>
+</g>
+<text x="254" y="805" font-size="18">1.1   Ввод и проверка плана</text>
+</a>
+<path d="M254 820V858" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<a href="game-solver.svg" xlink:href="game-solver.svg">
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="858" width="372" height="64" rx="0"/>
+<path d="M80 858V922M428 858V922"/>
+</g>
+<text x="254" y="885" font-size="18">1.2   Рекомендация для сравнения</text>
+<text x="254" y="907" font-size="18">При ValueError — без сравнения</text>
+</a>
+<path d="M254 922V960" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="960" width="372" height="64" rx="0"/>
+</g>
+<text x="254" y="987" font-size="18">Если есть рекомендация, найти</text>
+<text x="254" y="1009" font-size="18">её прибыль по скрытому спросу</text>
+<path d="M254 1024V1062" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="1062" width="372" height="64" rx="0"/>
+</g>
+<text x="254" y="1089" font-size="18">Учесть закупку, расход по рецептам,</text>
+<text x="254" y="1111" font-size="18">остатки и все расходы</text>
+<path d="M254 1126V1164" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="1164" width="372" height="64" rx="0"/>
+</g>
+<text x="254" y="1191" font-size="18">Рассчитать продажи по спросу,</text>
+<text x="254" y="1213" font-size="18">выручку, прибыль и сравнение</text>
+<path d="M254 1228V1266" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="1266" width="372" height="64" rx="0"/>
+</g>
+<text x="254" y="1293" font-size="18">Обновить историю, бюджет,</text>
+<text x="254" y="1315" font-size="18">запасы, меню и общую прибыль</text>
+<path d="M254 1330V1368" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<g fill="white" stroke="#17334b" stroke-width="1.6">
+<rect x="68" y="1368" width="372" height="42" rx="0"/>
+</g>
+<text x="254" y="1395" font-size="18">Увеличить день на единицу</text>
+<circle cx="480" cy="1389" r="16" stroke="#17334b" stroke-width="1.6" fill="#e8f0f7"/>
+<text x="480" y="1395" font-size="16">1</text>
+<circle cx="480" cy="441" r="16" stroke="#17334b" stroke-width="1.6" fill="#e8f0f7"/>
+<text x="480" y="447" font-size="16">1</text>
+<path d="M440 1389H464" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M464 441H254" fill="none" stroke="#17334b" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M430 719H502" stroke="#17334b" stroke-dasharray="6 5" fill="none"/><path d="M518 688H502V750H518" fill="none" stroke="#17334b" stroke-width="1.6"/>
+<text x="674" y="714" font-size="18">Спрос раскроется в отчёте</text>
+<text x="674" y="736" font-size="18">после утверждения плана.</text>
+<path d="M440 1196H502" stroke="#17334b" stroke-dasharray="6 5" fill="none"/><path d="M518 1165H502V1227H518" fill="none" stroke="#17334b" stroke-width="1.6"/>
+<text x="674" y="1191" font-size="18">Продажи ограничены выпуском</text>
+<text x="674" y="1213" font-size="18">и фактическим спросом.</text></svg>
