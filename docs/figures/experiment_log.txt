@@ -1,0 +1,50 @@
+E[множитель цены] = 1.0125
+День 1, цены: normal_price {'chicken': 350.0, 'rice': 120.0, 'pasta': 100.0, 'tomatoes': 180.0, 'potatoes': 80.0, 'cheese': 600.0}
+Закупки: {'chicken': 8.5, 'rice': 0.0, 'pasta': 3.5, 'tomatoes': 0.0, 'potatoes': 1.0, 'cheese': 1.5}
+Стоимость закупок: 4305.0
+Меню: ['cheese_pasta', 'chicken_pasta', 'chicken_potatoes', 'chicken_rice']
+Порции: {'cheese_pasta': 23, 'chicken_pasta': 25, 'chicken_potatoes': 24, 'chicken_rice': 22}
+Ожидаемая выручка: 35422.5
+Ожидаемая прибыль: 29589.7
+Хранение: 27.8
+ЛП: 35511.5533 целое: 35394.7 разрыв %: 0.329057 статус: heuristic
+Дефицит прогноза, кг: {'chicken': 0.0, 'rice': 0.0, 'pasta': 0.0, 'tomatoes': 0.0, 'potatoes': 0.0, 'cheese': 0.0}
+Прогноз потребления, день 1, кг: {'chicken': 11.37, 'rice': 2.64, 'pasta': 6.15, 'potatoes': 4.8, 'cheese': 2.22}
+Перебор производства: узлов 727 полный 0.001 с
+Лучший по ожиданию план: {'cheese_pasta': 23, 'chicken_pasta': 25, 'chicken_potatoes': 24, 'chicken_rice': 22} E[R]-H = 35394.7 min(R)-H = 29182.2
+Совпадение с симплексной доработкой: True
+Перебор максимина: узлов 759342 полный 0.651 с
+Максиминный план: {'cheese_pasta': 26, 'chicken_pasta': 21, 'chicken_potatoes': 25, 'chicken_rice': 25} min(R)-H = 29187.1 E[R]-H = 34622.1 выручка по сценариям: (38450.0, 35460.0, 29210.0)
+Перебор меню: 163 допустимых 163 0.232 с лучшее 35394.7 ['chicken_pasta', 'chicken_rice', 'chicken_potatoes', 'cheese_pasta']
+Отжиг первого дня: 35394.7 абсолютный разрыв 0.0 относительный % 0.0
+Отжиг seed 0 35394.7 меню 37 iteration_limit
+Отжиг seed 1 35394.7 меню 29 iteration_limit
+Отжиг seed 7 35394.7 меню 33 iteration_limit
+Отжиг seed 42 35394.7 меню 45 iteration_limit
+Отжиг seed 100 35394.7 меню 42 iteration_limit
+Отжиг seed 123 35394.7 меню 40 iteration_limit
+Отжиг seed 2024 35394.7 меню 48 iteration_limit
+Отжиг seed 999 35394.7 меню 30 iteration_limit
+Отжиг по seed: лучшее 35394.7 худшее 35394.7 среднее 35394.7 ст. откл. 0.0 достигли перебора 8 из 8 разных меню 1
+Фиксированный план, спрос 0.8: 23562.2
+Фиксированный план, спрос 1.2: 31549.7
+Повторная оптимизация, база 29589.7 ['cheese_pasta', 'chicken_pasta', 'chicken_potatoes', 'chicken_rice'] {'cheese_pasta': 23, 'chicken_pasta': 25, 'chicken_potatoes': 24, 'chicken_rice': 22} статус heuristic дефицит 0.0 закупки 4305.0
+Повторная оптимизация, спрос x1.2 32480.6 ['cheese_pasta', 'chicken_pasta', 'chicken_potatoes', 'chicken_rice'] {'cheese_pasta': 16, 'chicken_pasta': 30, 'chicken_potatoes': 28, 'chicken_rice': 26} статус optimal дефицит 0.0 закупки 5095.0
+Повторная оптимизация, спрос x0.8 23256.8 ['cheese_pasta', 'chicken_pasta', 'chicken_potatoes', 'chicken_rice'] {'cheese_pasta': 17, 'chicken_pasta': 20, 'chicken_potatoes': 19, 'chicken_rice': 17} статус heuristic дефицит 0.0 закупки 2900.0
+Повторная оптимизация, цены x1.2 28728.7 ['cheese_pasta', 'chicken_pasta', 'chicken_potatoes', 'chicken_rice'] {'cheese_pasta': 23, 'chicken_pasta': 25, 'chicken_potatoes': 24, 'chicken_rice': 22} статус heuristic дефицит 0.0 закупки 5166.0
+Повторная оптимизация, цены x0.8 21984.75 ['cheese_pasta', 'chicken_pasta', 'chicken_potatoes', 'chicken_rice'] {'cheese_pasta': 21, 'chicken_pasta': 30, 'chicken_potatoes': 27, 'chicken_rice': 22} статус optimal дефицит 0.0 закупки 12184.0
+Повторная оптимизация, бюджет 5500 26724.6 ['cheese_pasta', 'chicken_pasta', 'chicken_potatoes', 'chicken_rice'] {'cheese_pasta': 25, 'chicken_pasta': 22, 'chicken_potatoes': 20, 'chicken_rice': 17} статус heuristic дефицит 0.0 закупки 3605.0
+Повторная оптимизация, склад x0.5 27498.2 ['cheese_pasta', 'chicken_pasta', 'chicken_potatoes', 'chicken_rice'] {'cheese_pasta': 25, 'chicken_pasta': 22, 'chicken_potatoes': 23, 'chicken_rice': 17} статус heuristic дефицит 9.59 закупки 3780.0
+Повторная оптимизация, кухня 60 20931.35 ['cheese_pasta', 'chicken_pasta', 'chicken_potatoes', 'chicken_rice'] {'cheese_pasta': 4, 'chicken_pasta': 20, 'chicken_potatoes': 19, 'chicken_rice': 17} статус optimal дефицит 0.0 закупки 2530.0
+Неделя: 0.475 с, solver_runs=7
+День 1: бюджет 30000.00 -> 61427.20; сценарий Обычные цены, обычный спрос; закупки {'chicken': 8.5, 'rice': 0.0, 'pasta': 3.5, 'tomatoes': 0.0, 'potatoes': 1.0, 'cheese': 1.5}; меню ['cheese_pasta', 'chicken_pasta', 'chicken_potatoes', 'chicken_rice']; порции {'cheese_pasta': 23, 'chicken_pasta': 25, 'chicken_potatoes': 24, 'chicken_rice': 22}; E[P]=29589.70; факт 31427.20; продано {'cheese_pasta': 21, 'chicken_pasta': 25, 'chicken_potatoes': 24, 'chicken_rice': 22}
+День 2: бюджет 61427.20 -> 82582.65; сценарий Низкие цены, обычный спрос; закупки {'chicken': 19.5, 'rice': 8.0, 'pasta': 14.5, 'tomatoes': 0.0, 'potatoes': 9.5, 'cheese': 9.0}; меню ['cheese_pasta', 'chicken_pasta', 'chicken_potatoes', 'chicken_rice']; порции {'cheese_pasta': 21, 'chicken_pasta': 30, 'chicken_potatoes': 27, 'chicken_rice': 22}; E[P]=20020.45; факт 21155.45; продано {'cheese_pasta': 21, 'chicken_pasta': 25, 'chicken_potatoes': 24, 'chicken_rice': 22}
+День 3: бюджет 82582.65 -> 116208.70; сценарий Обычные цены, обычный спрос; закупки {'chicken': 4.5, 'rice': 0.0, 'pasta': 0.0, 'tomatoes': 0.0, 'potatoes': 0.5, 'cheese': 0.0}; меню ['cheese_pasta', 'chicken_pasta', 'chicken_potatoes', 'chicken_rice']; порции {'cheese_pasta': 29, 'chicken_pasta': 25, 'chicken_potatoes': 24, 'chicken_rice': 22}; E[P]=31963.55; факт 33626.05; продано {'cheese_pasta': 21, 'chicken_pasta': 25, 'chicken_potatoes': 24, 'chicken_rice': 22}
+День 4: бюджет 116208.70 -> 137684.40; сценарий Высокие цены, низкий спрос; закупки {'chicken': 11.5, 'rice': 0.0, 'pasta': 6.0, 'tomatoes': 0.0, 'potatoes': 5.0, 'cheese': 0.0}; меню ['cheese_pasta', 'chicken_pasta', 'chicken_potatoes', 'chicken_rice']; порции {'cheese_pasta': 23, 'chicken_pasta': 25, 'chicken_potatoes': 25, 'chicken_rice': 22}; E[P]=27793.20; факт 21475.70; продано {'cheese_pasta': 16, 'chicken_pasta': 20, 'chicken_potatoes': 19, 'chicken_rice': 17}
+День 5: бюджет 137684.40 -> 167042.25; сценарий Обычные цены, обычный спрос; закупки {'chicken': 11.5, 'rice': 2.5, 'pasta': 6.5, 'tomatoes': 0.0, 'potatoes': 5.0, 'cheese': 1.0}; меню ['cheese_pasta', 'chicken_pasta', 'chicken_potatoes', 'chicken_rice']; порции {'cheese_pasta': 23, 'chicken_pasta': 25, 'chicken_potatoes': 25, 'chicken_rice': 22}; E[P]=27625.35; факт 29357.85; продано {'cheese_pasta': 21, 'chicken_pasta': 25, 'chicken_potatoes': 24, 'chicken_rice': 22}
+День 6: бюджет 167042.25 -> 195800.50; сценарий Обычные цены, высокий спрос; закупки {'chicken': 11.5, 'rice': 2.5, 'pasta': 6.5, 'tomatoes': 0.0, 'potatoes': 5.0, 'cheese': 2.0}; меню ['cheese_pasta', 'chicken_pasta', 'chicken_potatoes', 'chicken_rice']; порции {'cheese_pasta': 21, 'chicken_pasta': 25, 'chicken_potatoes': 24, 'chicken_rice': 22}; E[P]=26745.75; факт 28758.25; продано {'cheese_pasta': 21, 'chicken_pasta': 25, 'chicken_potatoes': 24, 'chicken_rice': 22}
+День 7: бюджет 195800.50 -> 225077.50; сценарий Обычные цены, высокий спрос; закупки {'chicken': 11.5, 'rice': 2.5, 'pasta': 6.0, 'tomatoes': 0.0, 'potatoes': 5.0, 'cheese': 2.5}; меню ['cheese_pasta', 'chicken_pasta', 'chicken_potatoes', 'chicken_rice']; порции {'cheese_pasta': 22, 'chicken_pasta': 25, 'chicken_potatoes': 25, 'chicken_rice': 22}; E[P]=26687.00; факт 29277.00; продано {'cheese_pasta': 22, 'chicken_pasta': 25, 'chicken_potatoes': 25, 'chicken_rice': 22}
+Итог: 195077.5 бюджет 225077.5 баланс True
+Повтор seed 42 совпал: True
+Прибыль плана ожидания: 29589.7 прибыль максиминного плана в худшем сценарии: 23382.1
+Фигуры и журнал: /Users/mariafedorova/Desktop/учеба/restaurant-management/шаблон_репозитория/docs/figures
