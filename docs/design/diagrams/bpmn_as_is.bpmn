@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" targetNamespace="urn:restaurant:Manual" id="ManualDefinitions">
+  <bpmn:process id="ManualProcess" name="Ручное управление рестораном" isExecutable="false">
+    <bpmn:laneSet id="ManualLanes">
+      <bpmn:lane id="ManualLane0" name="Управляющий">
+        <bpmn:flowNodeRef>ManualStart</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Manual0</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Manual1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Manual2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Manual3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Manual4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Manual5</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ManualOK</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Manual6</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Manual7</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Manual8</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Manual9</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Manual10</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ManualEnd</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="ManualStart" name="Начало дня">
+      <bpmn:outgoing>ManualFlow0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:manualTask id="Manual0" name="Проверить запасы ингредиентов">
+      <bpmn:incoming>ManualFlow0</bpmn:incoming>
+      <bpmn:outgoing>ManualFlow1</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:manualTask id="Manual1" name="Оценить спрос на блюда">
+      <bpmn:incoming>ManualFlow1</bpmn:incoming>
+      <bpmn:outgoing>ManualFlow2</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:manualTask id="Manual2" name="Спланировать закупку">
+      <bpmn:incoming>ManualFlow7</bpmn:incoming>
+      <bpmn:incoming>ManualFlow2</bpmn:incoming>
+      <bpmn:outgoing>ManualFlow3</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:manualTask id="Manual3" name="Составить меню">
+      <bpmn:incoming>ManualFlow3</bpmn:incoming>
+      <bpmn:outgoing>ManualFlow4</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:manualTask id="Manual4" name="Определить число порций">
+      <bpmn:incoming>ManualFlow4</bpmn:incoming>
+      <bpmn:outgoing>ManualFlow5</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:manualTask id="Manual5" name="Сверить план с запасами, бюджетом и мощностью кухни">
+      <bpmn:incoming>ManualFlow5</bpmn:incoming>
+      <bpmn:outgoing>ManualFlow6</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:exclusiveGateway id="ManualOK" name="План выполним?">
+      <bpmn:incoming>ManualFlow6</bpmn:incoming>
+      <bpmn:outgoing>ManualFlow7</bpmn:outgoing>
+      <bpmn:outgoing>ManualFlow12</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:manualTask id="Manual6" name="Закупить продукты">
+      <bpmn:incoming>ManualFlow12</bpmn:incoming>
+      <bpmn:outgoing>ManualFlow8</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:manualTask id="Manual7" name="Приготовить блюда">
+      <bpmn:incoming>ManualFlow8</bpmn:incoming>
+      <bpmn:outgoing>ManualFlow9</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:manualTask id="Manual8" name="Продать блюда в пределах спроса">
+      <bpmn:incoming>ManualFlow9</bpmn:incoming>
+      <bpmn:outgoing>ManualFlow10</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:manualTask id="Manual9" name="Рассчитать выручку, расходы и прибыль">
+      <bpmn:incoming>ManualFlow10</bpmn:incoming>
+      <bpmn:outgoing>ManualFlow11</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:manualTask id="Manual10" name="Проанализировать итоги дня">
+      <bpmn:incoming>ManualFlow11</bpmn:incoming>
+      <bpmn:outgoing>ManualFlow13</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:endEvent id="ManualEnd" name="День завершён">
+      <bpmn:incoming>ManualFlow13</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="ManualFlow0" sourceRef="ManualStart" targetRef="Manual0" />
+    <bpmn:sequenceFlow id="ManualFlow1" sourceRef="Manual0" targetRef="Manual1" />
+    <bpmn:sequenceFlow id="ManualFlow2" sourceRef="Manual1" targetRef="Manual2" />
+    <bpmn:sequenceFlow id="ManualFlow3" sourceRef="Manual2" targetRef="Manual3" />
+    <bpmn:sequenceFlow id="ManualFlow4" sourceRef="Manual3" targetRef="Manual4" />
+    <bpmn:sequenceFlow id="ManualFlow5" sourceRef="Manual4" targetRef="Manual5" />
+    <bpmn:sequenceFlow id="ManualFlow6" sourceRef="Manual5" targetRef="ManualOK" />
+    <bpmn:sequenceFlow id="ManualFlow7" sourceRef="ManualOK" targetRef="Manual2" name="Нет" />
+    <bpmn:sequenceFlow id="ManualFlow8" sourceRef="Manual6" targetRef="Manual7" />
+    <bpmn:sequenceFlow id="ManualFlow9" sourceRef="Manual7" targetRef="Manual8" />
+    <bpmn:sequenceFlow id="ManualFlow10" sourceRef="Manual8" targetRef="Manual9" />
+    <bpmn:sequenceFlow id="ManualFlow11" sourceRef="Manual9" targetRef="Manual10" />
+    <bpmn:sequenceFlow id="ManualFlow12" sourceRef="ManualOK" targetRef="Manual6" name="Да" />
+    <bpmn:sequenceFlow id="ManualFlow13" sourceRef="Manual10" targetRef="ManualEnd" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="ManualDiagram">
+    <bpmndi:BPMNPlane id="ManualPlane" bpmnElement="ManualProcess">
+      <bpmndi:BPMNShape id="ManualLane0View" bpmnElement="ManualLane0" isHorizontal="true">
+        <dc:Bounds x="60" y="50" width="1580" height="530" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ManualStartView" bpmnElement="ManualStart">
+        <dc:Bounds x="147" y="192" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="107" y="130" width="116" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Manual0View" bpmnElement="Manual0">
+        <dc:Bounds x="246" y="166" width="158" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Manual1View" bpmnElement="Manual1">
+        <dc:Bounds x="451" y="166" width="158" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Manual2View" bpmnElement="Manual2">
+        <dc:Bounds x="656" y="166" width="158" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Manual3View" bpmnElement="Manual3">
+        <dc:Bounds x="861" y="166" width="158" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Manual4View" bpmnElement="Manual4">
+        <dc:Bounds x="1066" y="166" width="158" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Manual5View" bpmnElement="Manual5">
+        <dc:Bounds x="1271" y="166" width="158" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ManualOKView" bpmnElement="ManualOK" isMarkerVisible="true">
+        <dc:Bounds x="1529" y="184" width="52" height="52" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1497" y="130" width="116" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Manual6View" bpmnElement="Manual6">
+        <dc:Bounds x="1476" y="398" width="158" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Manual7View" bpmnElement="Manual7">
+        <dc:Bounds x="1216" y="398" width="158" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Manual8View" bpmnElement="Manual8">
+        <dc:Bounds x="956" y="398" width="158" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Manual9View" bpmnElement="Manual9">
+        <dc:Bounds x="696" y="398" width="158" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Manual10View" bpmnElement="Manual10">
+        <dc:Bounds x="436" y="398" width="158" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ManualEndView" bpmnElement="ManualEnd">
+        <dc:Bounds x="217" y="424" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="177" y="478" width="116" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="ManualFlow0View" bpmnElement="ManualFlow0">
+        <di:waypoint x="183" y="210" />
+        <di:waypoint x="246" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ManualFlow1View" bpmnElement="ManualFlow1">
+        <di:waypoint x="404" y="210" />
+        <di:waypoint x="451" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ManualFlow2View" bpmnElement="ManualFlow2">
+        <di:waypoint x="609" y="210" />
+        <di:waypoint x="656" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ManualFlow3View" bpmnElement="ManualFlow3">
+        <di:waypoint x="814" y="210" />
+        <di:waypoint x="861" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ManualFlow4View" bpmnElement="ManualFlow4">
+        <di:waypoint x="1019" y="210" />
+        <di:waypoint x="1066" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ManualFlow5View" bpmnElement="ManualFlow5">
+        <di:waypoint x="1224" y="210" />
+        <di:waypoint x="1271" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ManualFlow6View" bpmnElement="ManualFlow6">
+        <di:waypoint x="1429" y="210" />
+        <di:waypoint x="1529" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ManualFlow7View" bpmnElement="ManualFlow7">
+        <di:waypoint x="1581" y="210" />
+        <di:waypoint x="1625" y="210" />
+        <di:waypoint x="1625" y="90" />
+        <di:waypoint x="735" y="90" />
+        <di:waypoint x="735" y="166" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1550" y="96" width="40" height="32" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ManualFlow8View" bpmnElement="ManualFlow8">
+        <di:waypoint x="1476" y="442" />
+        <di:waypoint x="1374" y="442" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ManualFlow9View" bpmnElement="ManualFlow9">
+        <di:waypoint x="1216" y="442" />
+        <di:waypoint x="1114" y="442" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ManualFlow10View" bpmnElement="ManualFlow10">
+        <di:waypoint x="956" y="442" />
+        <di:waypoint x="854" y="442" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ManualFlow11View" bpmnElement="ManualFlow11">
+        <di:waypoint x="696" y="442" />
+        <di:waypoint x="594" y="442" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ManualFlow12View" bpmnElement="ManualFlow12">
+        <di:waypoint x="1555" y="236" />
+        <di:waypoint x="1555" y="398" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1561" y="299" width="38" height="32" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ManualFlow13View" bpmnElement="ManualFlow13">
+        <di:waypoint x="436" y="442" />
+        <di:waypoint x="253" y="442" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

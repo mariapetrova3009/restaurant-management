@@ -1,0 +1,506 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" targetNamespace="urn:restaurant:Game" id="GameDefinitions">
+  <bpmn:process id="GameProcess" name="Управление рестораном в игре" isExecutable="false">
+    <bpmn:laneSet id="GameLanes">
+      <bpmn:lane id="GameLane0" name="Игрок">
+        <bpmn:flowNodeRef>GameJoin</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GameBuy</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GameBuyChoice</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GameMenu</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GameMenuChoice</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GameCook</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GameCookChoice</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GameBack</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GameRead</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="GameLane1" name="Игровая система">
+        <bpmn:flowNodeRef>GameStart</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GameOpen</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GameBuyHelp</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GameMenuHelp</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GameCookHelp</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GameCost</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GameMoney</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GameCheck</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GameValid</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Game0</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Game1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Game2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Game3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Game4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GameDone</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GameFinal</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GameEnd</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="GameStart" name="Новая партия">
+      <bpmn:outgoing>GameFlow0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="GameOpen" name="Показать бюджет, запасы и цены дня">
+      <bpmn:incoming>GameFlow32</bpmn:incoming>
+      <bpmn:incoming>GameFlow0</bpmn:incoming>
+      <bpmn:outgoing>GameFlow1</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="GameJoin" name="">
+      <bpmn:incoming>GameFlow14</bpmn:incoming>
+      <bpmn:incoming>GameFlow1</bpmn:incoming>
+      <bpmn:outgoing>GameFlow11</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="GameBuy" name="Выбрать объёмы закупки">
+      <bpmn:incoming>GameFlow17</bpmn:incoming>
+      <bpmn:incoming>GameFlow11</bpmn:incoming>
+      <bpmn:incoming>GameFlow4</bpmn:incoming>
+      <bpmn:outgoing>GameFlow2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="GameBuyChoice" name="Действие игрока?">
+      <bpmn:incoming>GameFlow2</bpmn:incoming>
+      <bpmn:outgoing>GameFlow3</bpmn:outgoing>
+      <bpmn:outgoing>GameFlow12</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="GameBuyHelp" name="Получить закупку по методу Беллмана">
+      <bpmn:incoming>GameFlow3</bpmn:incoming>
+      <bpmn:outgoing>GameFlow4</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="GameMenu" name="Выбрать блюда меню">
+      <bpmn:incoming>GameFlow16</bpmn:incoming>
+      <bpmn:incoming>GameFlow7</bpmn:incoming>
+      <bpmn:outgoing>GameFlow5</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="GameMenuChoice" name="Действие игрока?">
+      <bpmn:incoming>GameFlow5</bpmn:incoming>
+      <bpmn:outgoing>GameFlow6</bpmn:outgoing>
+      <bpmn:outgoing>GameFlow18</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="GameMenuHelp" name="Подобрать меню и порции методом имитации отжига">
+      <bpmn:incoming>GameFlow6</bpmn:incoming>
+      <bpmn:outgoing>GameFlow7</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="GameCook" name="Задать число порций">
+      <bpmn:incoming>GameFlow22</bpmn:incoming>
+      <bpmn:incoming>GameFlow18</bpmn:incoming>
+      <bpmn:incoming>GameFlow10</bpmn:incoming>
+      <bpmn:outgoing>GameFlow8</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="GameCookChoice" name="Действие игрока?">
+      <bpmn:incoming>GameFlow8</bpmn:incoming>
+      <bpmn:outgoing>GameFlow9</bpmn:outgoing>
+      <bpmn:outgoing>GameFlow19</bpmn:outgoing>
+      <bpmn:outgoing>GameFlow20</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="GameCookHelp" name="Рассчитать порции симплекс-методом">
+      <bpmn:incoming>GameFlow9</bpmn:incoming>
+      <bpmn:outgoing>GameFlow10</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="GameCost" name="Проверить бюджет закупки с учётом расходов дня">
+      <bpmn:incoming>GameFlow12</bpmn:incoming>
+      <bpmn:outgoing>GameFlow13</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="GameMoney" name="Денег хватает?">
+      <bpmn:incoming>GameFlow13</bpmn:incoming>
+      <bpmn:outgoing>GameFlow14</bpmn:outgoing>
+      <bpmn:outgoing>GameFlow15</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="GameBack" name="К закупке?">
+      <bpmn:incoming>GameFlow19</bpmn:incoming>
+      <bpmn:incoming>GameFlow15</bpmn:incoming>
+      <bpmn:outgoing>GameFlow16</bpmn:outgoing>
+      <bpmn:outgoing>GameFlow17</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="GameCheck" name="Проверить выпуск, запасы и все расходы">
+      <bpmn:incoming>GameFlow20</bpmn:incoming>
+      <bpmn:outgoing>GameFlow21</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="GameValid" name="План допустим?">
+      <bpmn:incoming>GameFlow21</bpmn:incoming>
+      <bpmn:outgoing>GameFlow22</bpmn:outgoing>
+      <bpmn:outgoing>GameFlow27</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Game0" name="Оценить доступную рекомендацию при том же спросе">
+      <bpmn:incoming>GameFlow27</bpmn:incoming>
+      <bpmn:outgoing>GameFlow23</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Game1" name="Учесть закупку, списать сырьё и рассчитать продажи">
+      <bpmn:incoming>GameFlow23</bpmn:incoming>
+      <bpmn:outgoing>GameFlow24</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Game2" name="Рассчитать прибыль и звёзды, обновить состояние">
+      <bpmn:incoming>GameFlow24</bpmn:incoming>
+      <bpmn:outgoing>GameFlow25</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Game3" name="Проверить конец партии и подготовить следующий день, если он доступен">
+      <bpmn:incoming>GameFlow25</bpmn:incoming>
+      <bpmn:outgoing>GameFlow26</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Game4" name="Показать приготовление и отчёт за день">
+      <bpmn:incoming>GameFlow26</bpmn:incoming>
+      <bpmn:outgoing>GameFlow28</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="GameRead" name="Изучить итоги дня и продолжить">
+      <bpmn:incoming>GameFlow28</bpmn:incoming>
+      <bpmn:outgoing>GameFlow29</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="GameDone" name="Партия завершена?">
+      <bpmn:incoming>GameFlow29</bpmn:incoming>
+      <bpmn:outgoing>GameFlow30</bpmn:outgoing>
+      <bpmn:outgoing>GameFlow32</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="GameFinal" name="Показать итоги партии">
+      <bpmn:incoming>GameFlow30</bpmn:incoming>
+      <bpmn:outgoing>GameFlow31</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="GameEnd" name="Конец партии">
+      <bpmn:incoming>GameFlow31</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="GameFlow0" sourceRef="GameStart" targetRef="GameOpen" />
+    <bpmn:sequenceFlow id="GameFlow1" sourceRef="GameOpen" targetRef="GameJoin" />
+    <bpmn:sequenceFlow id="GameFlow2" sourceRef="GameBuy" targetRef="GameBuyChoice" />
+    <bpmn:sequenceFlow id="GameFlow3" sourceRef="GameBuyChoice" targetRef="GameBuyHelp" name="Подсказка" />
+    <bpmn:sequenceFlow id="GameFlow4" sourceRef="GameBuyHelp" targetRef="GameBuy" />
+    <bpmn:sequenceFlow id="GameFlow5" sourceRef="GameMenu" targetRef="GameMenuChoice" />
+    <bpmn:sequenceFlow id="GameFlow6" sourceRef="GameMenuChoice" targetRef="GameMenuHelp" name="Подсказка" />
+    <bpmn:sequenceFlow id="GameFlow7" sourceRef="GameMenuHelp" targetRef="GameMenu" />
+    <bpmn:sequenceFlow id="GameFlow8" sourceRef="GameCook" targetRef="GameCookChoice" />
+    <bpmn:sequenceFlow id="GameFlow9" sourceRef="GameCookChoice" targetRef="GameCookHelp" name="Подсказка" />
+    <bpmn:sequenceFlow id="GameFlow10" sourceRef="GameCookHelp" targetRef="GameCook" />
+    <bpmn:sequenceFlow id="GameFlow11" sourceRef="GameJoin" targetRef="GameBuy" />
+    <bpmn:sequenceFlow id="GameFlow12" sourceRef="GameBuyChoice" targetRef="GameCost" name="К меню" />
+    <bpmn:sequenceFlow id="GameFlow13" sourceRef="GameCost" targetRef="GameMoney" />
+    <bpmn:sequenceFlow id="GameFlow14" sourceRef="GameMoney" targetRef="GameJoin" name="Нет, исправить закупку" />
+    <bpmn:sequenceFlow id="GameFlow15" sourceRef="GameMoney" targetRef="GameBack" name="Да" />
+    <bpmn:sequenceFlow id="GameFlow16" sourceRef="GameBack" targetRef="GameMenu" name="Нет" />
+    <bpmn:sequenceFlow id="GameFlow17" sourceRef="GameBack" targetRef="GameBuy" name="Да" />
+    <bpmn:sequenceFlow id="GameFlow18" sourceRef="GameMenuChoice" targetRef="GameCook" name="На кухню" />
+    <bpmn:sequenceFlow id="GameFlow19" sourceRef="GameCookChoice" targetRef="GameBack" name="Назад к меню" />
+    <bpmn:sequenceFlow id="GameFlow20" sourceRef="GameCookChoice" targetRef="GameCheck" name="Завершить день" />
+    <bpmn:sequenceFlow id="GameFlow21" sourceRef="GameCheck" targetRef="GameValid" />
+    <bpmn:sequenceFlow id="GameFlow22" sourceRef="GameValid" targetRef="GameCook" name="Нет, исправить план" />
+    <bpmn:sequenceFlow id="GameFlow23" sourceRef="Game0" targetRef="Game1" />
+    <bpmn:sequenceFlow id="GameFlow24" sourceRef="Game1" targetRef="Game2" />
+    <bpmn:sequenceFlow id="GameFlow25" sourceRef="Game2" targetRef="Game3" />
+    <bpmn:sequenceFlow id="GameFlow26" sourceRef="Game3" targetRef="Game4" />
+    <bpmn:sequenceFlow id="GameFlow27" sourceRef="GameValid" targetRef="Game0" name="Да" />
+    <bpmn:sequenceFlow id="GameFlow28" sourceRef="Game4" targetRef="GameRead" />
+    <bpmn:sequenceFlow id="GameFlow29" sourceRef="GameRead" targetRef="GameDone" />
+    <bpmn:sequenceFlow id="GameFlow30" sourceRef="GameDone" targetRef="GameFinal" name="Да" />
+    <bpmn:sequenceFlow id="GameFlow31" sourceRef="GameFinal" targetRef="GameEnd" />
+    <bpmn:sequenceFlow id="GameFlow32" sourceRef="GameDone" targetRef="GameOpen" name="Нет, следующий день" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="GameDiagram">
+    <bpmndi:BPMNPlane id="GamePlane" bpmnElement="GameProcess">
+      <bpmndi:BPMNShape id="GameLane0View" bpmnElement="GameLane0" isHorizontal="true">
+        <dc:Bounds x="60" y="40" width="3620" height="320" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GameLane1View" bpmnElement="GameLane1" isHorizontal="true">
+        <dc:Bounds x="60" y="360" width="3620" height="410" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GameStartView" bpmnElement="GameStart">
+        <dc:Bounds x="132" y="467" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="92" y="405" width="116" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GameOpenView" bpmnElement="GameOpen">
+        <dc:Bounds x="216" y="441" width="158" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GameJoinView" bpmnElement="GameJoin" isMarkerVisible="true">
+        <dc:Bounds x="384" y="194" width="52" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GameBuyView" bpmnElement="GameBuy">
+        <dc:Bounds x="481" y="176" width="158" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GameBuyChoiceView" bpmnElement="GameBuyChoice" isMarkerVisible="true">
+        <dc:Bounds x="724" y="194" width="52" height="52" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="692" y="140" width="116" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GameBuyHelpView" bpmnElement="GameBuyHelp">
+        <dc:Bounds x="671" y="441" width="158" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GameMenuView" bpmnElement="GameMenu">
+        <dc:Bounds x="1311" y="176" width="158" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GameMenuChoiceView" bpmnElement="GameMenuChoice" isMarkerVisible="true">
+        <dc:Bounds x="1554" y="194" width="52" height="52" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1522" y="140" width="116" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GameMenuHelpView" bpmnElement="GameMenuHelp">
+        <dc:Bounds x="1501" y="441" width="158" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GameCookView" bpmnElement="GameCook">
+        <dc:Bounds x="1731" y="176" width="158" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GameCookChoiceView" bpmnElement="GameCookChoice" isMarkerVisible="true">
+        <dc:Bounds x="1974" y="194" width="52" height="52" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2017" y="140" width="116" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GameCookHelpView" bpmnElement="GameCookHelp">
+        <dc:Bounds x="1921" y="441" width="158" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GameCostView" bpmnElement="GameCost">
+        <dc:Bounds x="871" y="441" width="158" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GameMoneyView" bpmnElement="GameMoney" isMarkerVisible="true">
+        <dc:Bounds x="1084" y="459" width="52" height="52" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1052" y="405" width="116" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GameBackView" bpmnElement="GameBack" isMarkerVisible="true">
+        <dc:Bounds x="1204" y="194" width="52" height="52" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1102" y="138" width="116" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GameCheckView" bpmnElement="GameCheck">
+        <dc:Bounds x="2121" y="441" width="158" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GameValidView" bpmnElement="GameValid" isMarkerVisible="true">
+        <dc:Bounds x="2334" y="459" width="52" height="52" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2302" y="405" width="116" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Game0View" bpmnElement="Game0">
+        <dc:Bounds x="2451" y="441" width="158" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Game1View" bpmnElement="Game1">
+        <dc:Bounds x="2643" y="441" width="158" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Game2View" bpmnElement="Game2">
+        <dc:Bounds x="2835" y="441" width="158" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Game3View" bpmnElement="Game3">
+        <dc:Bounds x="3027" y="441" width="158" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Game4View" bpmnElement="Game4">
+        <dc:Bounds x="3219" y="441" width="158" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GameReadView" bpmnElement="GameRead">
+        <dc:Bounds x="3219" y="176" width="158" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GameDoneView" bpmnElement="GameDone" isMarkerVisible="true">
+        <dc:Bounds x="3464" y="374" width="52" height="52" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3432" y="310" width="116" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GameFinalView" bpmnElement="GameFinal">
+        <dc:Bounds x="3411" y="466" width="158" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GameEndView" bpmnElement="GameEnd">
+        <dc:Bounds x="3562" y="592" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3522" y="643" width="116" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="GameFlow0View" bpmnElement="GameFlow0">
+        <di:waypoint x="168" y="485" />
+        <di:waypoint x="216" y="485" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="GameFlow1View" bpmnElement="GameFlow1">
+        <di:waypoint x="295" y="441" />
+        <di:waypoint x="295" y="220" />
+        <di:waypoint x="384" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="GameFlow2View" bpmnElement="GameFlow2">
+        <di:waypoint x="639" y="220" />
+        <di:waypoint x="724" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="GameFlow3View" bpmnElement="GameFlow3">
+        <di:waypoint x="750" y="246" />
+        <di:waypoint x="750" y="441" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="758" y="297" width="94" height="32" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="GameFlow4View" bpmnElement="GameFlow4">
+        <di:waypoint x="671" y="485" />
+        <di:waypoint x="560" y="485" />
+        <di:waypoint x="560" y="264" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="GameFlow5View" bpmnElement="GameFlow5">
+        <di:waypoint x="1469" y="220" />
+        <di:waypoint x="1554" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="GameFlow6View" bpmnElement="GameFlow6">
+        <di:waypoint x="1580" y="246" />
+        <di:waypoint x="1580" y="441" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1588" y="297" width="94" height="32" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="GameFlow7View" bpmnElement="GameFlow7">
+        <di:waypoint x="1501" y="485" />
+        <di:waypoint x="1390" y="485" />
+        <di:waypoint x="1390" y="264" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="GameFlow8View" bpmnElement="GameFlow8">
+        <di:waypoint x="1889" y="220" />
+        <di:waypoint x="1974" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="GameFlow9View" bpmnElement="GameFlow9">
+        <di:waypoint x="2000" y="246" />
+        <di:waypoint x="2000" y="441" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2008" y="297" width="94" height="32" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="GameFlow10View" bpmnElement="GameFlow10">
+        <di:waypoint x="1921" y="485" />
+        <di:waypoint x="1810" y="485" />
+        <di:waypoint x="1810" y="264" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="GameFlow11View" bpmnElement="GameFlow11">
+        <di:waypoint x="436" y="220" />
+        <di:waypoint x="481" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="GameFlow12View" bpmnElement="GameFlow12">
+        <di:waypoint x="776" y="220" />
+        <di:waypoint x="950" y="220" />
+        <di:waypoint x="950" y="441" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="805" y="183" width="100" height="32" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="GameFlow13View" bpmnElement="GameFlow13">
+        <di:waypoint x="1029" y="485" />
+        <di:waypoint x="1084" y="485" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="GameFlow14View" bpmnElement="GameFlow14">
+        <di:waypoint x="1110" y="511" />
+        <di:waypoint x="1110" y="620" />
+        <di:waypoint x="410" y="620" />
+        <di:waypoint x="410" y="246" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="690" y="575" width="150" height="32" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="GameFlow15View" bpmnElement="GameFlow15">
+        <di:waypoint x="1136" y="485" />
+        <di:waypoint x="1180" y="485" />
+        <di:waypoint x="1180" y="315" />
+        <di:waypoint x="1230" y="315" />
+        <di:waypoint x="1230" y="246" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1138" y="367" width="36" height="32" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="GameFlow16View" bpmnElement="GameFlow16">
+        <di:waypoint x="1256" y="220" />
+        <di:waypoint x="1311" y="220" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1262" y="182" width="45" height="32" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="GameFlow17View" bpmnElement="GameFlow17">
+        <di:waypoint x="1204" y="220" />
+        <di:waypoint x="1010" y="220" />
+        <di:waypoint x="1010" y="76" />
+        <di:waypoint x="560" y="76" />
+        <di:waypoint x="560" y="176" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1024" y="105" width="42" height="32" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="GameFlow18View" bpmnElement="GameFlow18">
+        <di:waypoint x="1606" y="220" />
+        <di:waypoint x="1731" y="220" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1618" y="182" width="74" height="32" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="GameFlow19View" bpmnElement="GameFlow19">
+        <di:waypoint x="2000" y="194" />
+        <di:waypoint x="2000" y="110" />
+        <di:waypoint x="1230" y="110" />
+        <di:waypoint x="1230" y="194" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1690" y="71" width="100" height="32" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="GameFlow20View" bpmnElement="GameFlow20">
+        <di:waypoint x="2026" y="220" />
+        <di:waypoint x="2200" y="220" />
+        <di:waypoint x="2200" y="441" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2048" y="181" width="135" height="32" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="GameFlow21View" bpmnElement="GameFlow21">
+        <di:waypoint x="2279" y="485" />
+        <di:waypoint x="2334" y="485" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="GameFlow22View" bpmnElement="GameFlow22">
+        <di:waypoint x="2360" y="511" />
+        <di:waypoint x="2360" y="620" />
+        <di:waypoint x="1700" y="620" />
+        <di:waypoint x="1700" y="300" />
+        <di:waypoint x="1770" y="300" />
+        <di:waypoint x="1770" y="264" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1978" y="577" width="145" height="32" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="GameFlow23View" bpmnElement="GameFlow23">
+        <di:waypoint x="2609" y="485" />
+        <di:waypoint x="2643" y="485" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="GameFlow24View" bpmnElement="GameFlow24">
+        <di:waypoint x="2801" y="485" />
+        <di:waypoint x="2835" y="485" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="GameFlow25View" bpmnElement="GameFlow25">
+        <di:waypoint x="2993" y="485" />
+        <di:waypoint x="3027" y="485" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="GameFlow26View" bpmnElement="GameFlow26">
+        <di:waypoint x="3185" y="485" />
+        <di:waypoint x="3219" y="485" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="GameFlow27View" bpmnElement="GameFlow27">
+        <di:waypoint x="2386" y="485" />
+        <di:waypoint x="2451" y="485" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2401" y="447" width="38" height="32" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="GameFlow28View" bpmnElement="GameFlow28">
+        <di:waypoint x="3298" y="441" />
+        <di:waypoint x="3298" y="264" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="GameFlow29View" bpmnElement="GameFlow29">
+        <di:waypoint x="3377" y="220" />
+        <di:waypoint x="3400" y="220" />
+        <di:waypoint x="3400" y="400" />
+        <di:waypoint x="3464" y="400" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="GameFlow30View" bpmnElement="GameFlow30">
+        <di:waypoint x="3490" y="426" />
+        <di:waypoint x="3490" y="466" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3513" y="430" width="34" height="32" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="GameFlow31View" bpmnElement="GameFlow31">
+        <di:waypoint x="3490" y="554" />
+        <di:waypoint x="3490" y="610" />
+        <di:waypoint x="3562" y="610" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="GameFlow32View" bpmnElement="GameFlow32">
+        <di:waypoint x="3516" y="400" />
+        <di:waypoint x="3650" y="400" />
+        <di:waypoint x="3650" y="706" />
+        <di:waypoint x="295" y="706" />
+        <di:waypoint x="295" y="529" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1830" y="665" width="160" height="32" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

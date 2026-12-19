@@ -1,0 +1,101 @@
+@startuml
+title Restaurant Tycoon — классы приложения
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #475569
+skinparam classBackgroundColor #F1F5F9
+skinparam classBorderColor #475569
+hide empty members
+
+package "Интерфейс и игровая партия" {
+  class RestaurantInterface {
+    page
+    purchases
+    menu
+    portions
+    last_result
+    run()
+    new_game()
+    recommend_purchases()
+    recommend_menu()
+    recommend_production()
+    finish_day()
+    next_day()
+  }
+
+  class RestaurantGame {
+    data
+    state
+    history
+    current_prices
+    finished
+    _recommendation_cache
+    start_day()
+    get_recommendation()
+    validate_decision(purchases, menu, portions)
+    play_day(purchases, menu, portions)
+    get_summary()
+  }
+
+  class TutorialInterface {
+    method
+    task
+    result
+    completed
+    start(method)
+    show_hint()
+    check_answer()
+    answer_question(answer)
+  }
+
+  class Assets {
+    images
+    load_image(path, size=None, radius=0)
+  }
+
+  class AudioManager {
+    music_volume
+    effects_volume
+    sounds
+    start_music()
+    play(name)
+    stop()
+  }
+
+  RestaurantInterface --> "0..1" RestaurantGame : game
+  RestaurantInterface "1" *-- "1" TutorialInterface : tutorial / ui
+  RestaurantInterface "1" *-- "1" Assets : assets
+  RestaurantInterface "1" *-- "1" AudioManager : audio
+  TutorialInterface ..> AudioManager : воспроизводит звук
+}
+
+package "Исключения решателя (simplex.py)" {
+  class SimplexError {
+    status : SimplexStatus
+  }
+  enum SimplexStatus {
+    OPTIMAL
+    INFEASIBLE
+    UNBOUNDED
+    ITERATION_LIMIT
+    NUMERICAL_ERROR
+    INVALID_INPUT
+    INTEGER_NOT_FOUND
+  }
+  class InvalidInputError
+  class InfeasibleError
+  class UnboundedError
+  class IntegerNotFoundError
+  class IterationLimitError
+  class NumericalError
+
+  SimplexError ..> SimplexStatus : тип статуса
+  SimplexError <|-- InvalidInputError
+  SimplexError <|-- InfeasibleError
+  SimplexError <|-- UnboundedError
+  SimplexError <|-- IntegerNotFoundError
+  SimplexError <|-- IterationLimitError
+  SimplexError <|-- NumericalError
+}
+@enduml

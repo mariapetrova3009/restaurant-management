@@ -1,0 +1,71 @@
+@startuml
+title Restaurant Tycoon — компоненты приложения
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #475569
+skinparam componentBackgroundColor #F1F5F9
+skinparam componentBorderColor #475569
+skinparam componentStyle uml2
+
+component "Запуск\nmain.py" as Main
+package "Представление" {
+  component "Игровые экраны\ninterface.py" as UI
+  component "Экраны обучения\ntutorial_interface.py" as Lessons
+  component "Оформление\npalette.py\nanimations.py" as Style
+  component "Изображения\nassets.py" as Images
+  component "Звук\naudio.py" as Audio
+}
+component "Pygame" as PygameLib
+artifact "app/assets/images" as Pics
+artifact "app/assets/music\napp/assets/sounds" as Sounds
+
+component "Игровая партия\ngame.py" as Game
+component "Звёзды и достижения\nachievements.py" as Awards
+component "Задания и проверка\ntutorial.py" as Tasks
+package "Планирование" {
+  component "Расчёт плана дня\nsolver.py" as Solver
+  component "Закупки по Беллману\nbellman.py" as Buy
+  component "Имитация отжига\nannealing.py" as Menu
+  component "Симплекс-метод\nsimplex.py" as Production
+}
+component "Данные и расчёты\nmodels.py" as Data
+artifact "app/data/restaurant.json" as Config
+
+Main ..> UI
+UI ..> Lessons
+UI ..> Style
+Lessons ..> Style
+UI ..> Images
+UI ..> Audio
+Audio ..> Images : путь к ресурсам
+UI ..> PygameLib
+Images ..> PygameLib
+Audio ..> PygameLib
+Images ..> Pics
+Audio ..> Sounds
+
+UI ..> Game
+UI ..> Awards
+UI ..> Solver
+UI ..> Menu
+UI ..> Production
+UI ..> Data
+Lessons ..> Tasks
+Game ..> Awards
+Game ..> Solver
+Game ..> Production
+Game ..> Data
+Tasks ..> Buy
+Tasks ..> Menu
+Tasks ..> Production
+Tasks ..> Data
+Solver ..> Buy
+Solver ..> Menu
+Solver ..> Production
+Solver ..> Data
+Menu ..> Production : оценка меню
+Buy ..> Data
+Menu ..> Data
+Production ..> Data
+Data ..> Config
+@enduml

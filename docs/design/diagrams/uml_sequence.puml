@@ -1,0 +1,113 @@
+@startuml
+title Restaurant Tycoon — один игровой день
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #475569
+skinparam participantBackgroundColor #F1F5F9
+skinparam participantBorderColor #475569
+hide footbox
+
+actor "Игрок" as Player
+participant "RestaurantInterface" as UI
+participant "RestaurantGame" as Game
+participant "solver.py" as Solver
+participant "bellman.py" as Bellman
+participant "annealing.py" as Annealing
+participant "simplex.py" as Simplex
+participant "models.py" as Models
+
+== Закупка ==
+note over UI, Game : День уже подготовлен. Интерфейс читает state и current_prices.
+UI --> Player : Бюджет, запасы и цены
+loop До перехода к меню
+  opt Игрок запрашивает рекомендацию по закупке
+    Player -> UI : Запросить подсказку Беллмана
+    UI -> Game : get_recommendation()
+    alt Для текущего состояния нет сохранённого плана
+      Game -> Solver : solve_day()
+      Solver -> Bellman : optimize_purchases()
+      Bellman --> Solver : Планы по продуктам
+      Solver -> Solver : adjust_purchases()
+      Solver -> Annealing : optimize_menu()
+      Annealing -> Simplex : optimize_production()
+      Simplex --> Annealing : План для оцениваемого меню
+      Annealing --> Solver : Выбранное меню и порции
+      Solver --> Game : Полный план дня
+    else План уже рассчитан
+      note over Game : Использовать сохранённый результат
+    end
+    Game --> UI : Копия рекомендации
+    UI --> Player : Объёмы закупки на сегодня
+  end
+  Player -> UI : Оставить или изменить закупку и перейти к меню
+  UI -> UI : confirm_purchases()
+  alt Недостаточно денег на закупку и расходы дня
+    UI --> Player : Сообщение об ошибке на экране закупки
+  else Средств достаточно
+    UI --> Player : Экран выбора блюд
+  end
+end
+
+== Меню и выпуск ==
+Player -> UI : Выбрать блюда или запросить подбор меню
+opt Игрок запрашивает рекомендацию по меню
+  UI -> Annealing : optimize_menu()
+  loop Для каждого нового варианта, требующего расчёта выпуска
+    Annealing -> Annealing : evaluate_menu()
+    Annealing -> Simplex : optimize_production()
+    Simplex --> Annealing : План порций для варианта меню
+  end
+  Annealing --> UI : Меню и порции с учётом выбранной закупки
+  UI --> Player : Предложенные блюда
+end
+Player -> UI : Оставить или изменить меню и перейти на кухню
+loop До принятия допустимого плана
+  opt Игрок запрашивает рекомендацию по выпуску
+    Player -> UI : Рассчитать порции для текущего меню
+    UI -> Simplex : optimize_production()
+    Simplex --> UI : Целочисленный план выпуска
+    UI --> Player : Предложенные количества порций
+  end
+  Player -> UI : Задать или проверить порции и завершить день
+  UI -> UI : finish_day()
+  UI -> Game : play_day(purchases, menu, portions)
+  Game -> Game : validate_decision(purchases, menu, portions)
+  alt План нарушает ограничения
+    Game --> UI : ValueError
+    UI --> Player : Исправить план на кухне или вернуться к меню
+  else План допустим
+    note over Game : Продолжить выполнение play_day()
+  end
+end
+
+== Сравнение и выполнение плана ==
+Game -> Game : get_recommendation()
+opt Нет сохранённой рекомендации
+  Game -> Solver : solve_day()
+  note over Solver, Simplex : Те же этапы расчёта, что и при запросе закупки
+end
+opt Рекомендация получена
+  Game -> Game : evaluate_recommendation()
+end
+Game -> Solver : apply_purchases()
+Game -> Solver : operation_costs()
+Solver --> Game : Расходы и остатки после приготовления
+Game -> Models : realized_sales()
+Models --> Game : Продажи при фактическом спросе и выручка
+Game -> Models : daily_profit()
+Models --> Game : Прибыль дня
+note over Game : Рассчитать звёзды, записать итог, обновить бюджет,\nзапасы, прибыль, предыдущее меню и номер дня
+Game -> Game : start_day()
+Game --> UI : Результат завершённого дня
+UI -> Game : get_summary()
+UI --> Player : Анимация приготовления, затем отчёт за день
+Player -> UI : Продолжить после просмотра отчёта
+UI -> UI : next_day()
+alt Партия продолжается
+  UI -> UI : reset_decisions()
+  UI --> Player : Закупка следующего дня
+else Семь дней сыграны или наступило банкротство
+  UI -> Game : get_summary()
+  UI --> Player : Итоги партии и достижения
+end
+@enduml

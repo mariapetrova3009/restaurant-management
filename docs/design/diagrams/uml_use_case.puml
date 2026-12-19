@@ -1,0 +1,52 @@
+@startuml
+title Restaurant Tycoon — возможности игрока
+left to right direction
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #475569
+skinparam usecaseBackgroundColor #F1F5F9
+skinparam usecaseBorderColor #475569
+
+actor "Игрок\n(управляющий рестораном)" as Player
+
+rectangle "Restaurant Tycoon" {
+  usecase "Начать новую игру" as NewGame
+  usecase "Изучить правила" as Rules
+  usecase "Пройти обучение по трём\nметодам оптимизации" as Learn
+  usecase "Настроить музыку\nи звуковые эффекты" as Sound
+  usecase "Пройти игровую неделю" as Week
+  usecase "Посмотреть запасы\nи закупочные цены" as Stock
+  usecase "Спланировать закупку" as Buy
+  usecase "Получить рекомендацию\nметодом Беллмана" as Bellman
+  usecase "Составить меню" as MenuPlan
+  usecase "Подобрать меню методом\nимитации отжига" as Annealing
+  usecase "Запланировать выпуск\nблюд" as Production
+  usecase "Получить план порций\nсимплекс-методом" as Simplex
+  usecase "Изменить предложенный\nвариант" as Edit
+  usecase "Завершить день" as Finish
+  usecase "Посмотреть отчёт за день" as Report
+  usecase "Посмотреть итоги партии" as Summary
+  usecase "Посмотреть достижения" as Awards
+}
+
+Player -- NewGame
+Player -- Rules
+Player -- Learn
+Player -- Sound
+Player -- Week
+Player -- Buy
+Player -- MenuPlan
+Player -- Production
+Player -- Finish
+Player -- Report
+Player -- Summary
+
+Buy ..> Stock : <<include>>
+Summary ..> Awards : <<include>>
+Bellman .left.> Buy : <<extend>>
+Annealing .left.> MenuPlan : <<extend>>
+Simplex .left.> Production : <<extend>>
+Edit .left.> Buy : <<extend>>
+Edit .left.> MenuPlan : <<extend>>
+Edit .left.> Production : <<extend>>
+@enduml
