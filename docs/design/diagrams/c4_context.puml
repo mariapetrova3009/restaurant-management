@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Context>
+
+title Restaurant Tycoon — контекст системы (C4, уровень 1)
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #475569
+
+Person(player, "Игрок", "Управляющий рестораном. Один пользователь за ПК.")
+System(tycoon, "Restaurant Tycoon", "Однопользовательская обучающая игра. Помогает планировать закупки, меню и выпуск блюд и сравнивать решение игрока с рекомендациями методов оптимизации.")
+
+Rel(player, tycoon, "Начинает партию, принимает решения, запрашивает рекомендации, изучает правила и обучение, просматривает отчёты")
+Rel(tycoon, player, "Показывает состояние ресторана, ограничения, рекомендации и финансовые результаты")
+
+SHOW_LEGEND()
+@enduml

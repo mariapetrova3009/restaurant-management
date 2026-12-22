@@ -242,6 +242,21 @@ def test_profit_and_stars_are_revealed_over_time(ui, monkeypatch):
     assert len(stars) == interface.last_result["stars"]
 
 
+def test_kitchen_capacity_limits_portion_input(ui):
+    interface, _advance = ui
+    interface.new_game()
+    interface.game.data["settings"]["kitchen_capacity"] = 120
+    dish_id = interface.game.data["dishes"][0]["id"]
+    interface.menu = [dish_id]
+    interface.portions = {dish_id: 100}
+
+    interface.change_portions(dish_id, 1)
+    assert interface.portions[dish_id] == 101
+    interface.portions[dish_id] = 120
+    interface.change_portions(dish_id, 1)
+    assert interface.portions[dish_id] == 120
+
+
 def test_purchase_confirmation_allows_using_stock_to_reduce_storage_cost(ui):
     interface, advance = ui
     interface.new_game()

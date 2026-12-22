@@ -64,10 +64,14 @@ package "Интерфейс и игровая партия" {
   }
 
   RestaurantInterface --> "0..1" RestaurantGame : game
-  RestaurantInterface "1" *-- "1" TutorialInterface : tutorial / ui
+  RestaurantInterface "1" *-- "1" TutorialInterface : tutorial
   RestaurantInterface "1" *-- "1" Assets : assets
   RestaurantInterface "1" *-- "1" AudioManager : audio
+  TutorialInterface ..> RestaurantInterface : ui
   TutorialInterface ..> AudioManager : воспроизводит звук
+  RestaurantGame -[hidden]right- TutorialInterface
+  TutorialInterface -[hidden]right- Assets
+  Assets -[hidden]down- AudioManager
 }
 
 package "Исключения решателя (simplex.py)" {

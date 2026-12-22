@@ -1,0 +1,23 @@
+@startuml
+!include <C4/C4_Container>
+
+title Restaurant Tycoon — контейнеры локального приложения (C4, уровень 2)
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #475569
+
+Person(player, "Игрок", "Управляющий рестораном")
+
+System_Boundary(tycoon, "Restaurant Tycoon") {
+  Container(app, "Игровое приложение", "Python, pygame-ce, NumPy", "Один процесс на ПК. Интерфейс, игровая логика, обучение и алгоритмы оптимизации выполняются внутри этого контейнера.")
+  Container(config, "Конфигурация ресторана", "JSON-файл app/data/restaurant.json", "Параметры партии, продукты, блюда и распределения цен и спроса. Не является базой данных.")
+  Container(assets, "Ресурсы приложения", "PNG, MP3, WAV в app/assets", "Изображения экранов, продуктов и блюд, фоновая музыка и звуковые эффекты.")
+}
+
+Rel(player, app, "Управляет игрой через окно", "Pygame, мышь")
+Rel(app, player, "Отображает экраны, сообщения и отчёты")
+Rel(app, config, "Читает и проверяет исходные данные", "файловая система, UTF-8")
+Rel(app, assets, "Загружает изображения и звук", "файловая система")
+
+SHOW_LEGEND()
+@enduml

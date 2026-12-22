@@ -90,13 +90,14 @@ class TutorialInterface:
 
             self.menu.remove(dish_id)
 
-        elif len(self.menu) < 4:
+        elif len(self.menu) < self.task["menu_limit"]:
 
             self.menu.append(dish_id)
 
         else:
 
-            self.ui.show_error("Можно выбрать не более четырёх блюд")
+            limit = self.task["menu_limit"]
+            self.ui.show_error(f"Можно выбрать не более {limit} блюд")
 
             return
 
@@ -391,13 +392,14 @@ class TutorialInterface:
             ui.title_font
         )
 
+        limit = self.task["menu_limit"]
         ui.text(
-            "Выберите от одного до четырёх блюд с максимальной ожидаемой выгодой.",
+            f"Выберите от одного до {limit} блюд с максимальной ожидаемой выгодой.",
             40, 90
         )
 
         ui.text(
-            f"Выбрано блюд: {len(self.menu)} из 4",
+            f"Выбрано блюд: {len(self.menu)} из {limit}",
             40, 125
         )
 

@@ -1,0 +1,189 @@
+@startuml
+title Restaurant Tycoon — логическая модель данных
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #475569
+skinparam classBackgroundColor #F1F5F9
+skinparam classBorderColor #475569
+skinparam nodesep 40
+skinparam ranksep 50
+hide circle
+hide empty methods
+
+package "Конфигурация из restaurant.json" {
+  entity "Конфигурация ресторана" as Config {
+    settings
+    products
+    dishes
+    price_scenarios
+    demand_scenarios
+  }
+
+  entity "Параметры партии" as Settings {
+    days : целое > 0
+    initial_budget : число >= 0
+    kitchen_capacity : целое > 0
+    menu_limit : целое от 1 до числа блюд
+    daily_cost : число >= 0
+    repeat_penalty : число >= 0
+    purchase_step : кг, шаг 0.001
+    seed : целое
+    shortage_policy : строка или число
+    annealing : объект
+  }
+
+  entity "Ингредиент" as Product {
+    id : строка
+    name : строка
+    price : руб./кг > 0
+    initial_stock : кг
+    holding_cost : руб./(кг·день)
+    max_stock : кг
+  }
+
+  entity "Блюдо" as Dish {
+    id : строка
+    name : строка
+    price : руб./порция > 0
+    demand : целое >= 0
+    recipe : словарь
+  }
+
+  entity "Строка рецепта" as Recipe {
+    product_id : строка
+    amount : кг на порцию > 0
+  }
+
+  entity "Сценарий цены" as PriceScenario {
+    id : строка
+    name : строка
+    probability : 0..1
+    multiplier : число > 0
+  }
+
+  entity "Сценарий спроса" as DemandScenario {
+    id : строка
+    name : строка
+    probability : 0..1
+    multiplier : число >= 0
+  }
+}
+
+package "Состояние партии в памяти" {
+  entity "Партия" as Game {
+    data
+    state
+    history
+    current_prices
+    finished : логическое
+  }
+
+  entity "Состояние ресторана" as State {
+    day : целое
+    budget : руб.
+    stocks : словарь кг
+    previous_menu : список id блюд
+    total_profit : руб.
+  }
+
+  entity "Запас ингредиента" as Stock {
+    product_id : строка
+    amount : кг
+  }
+
+  entity "Игровой день" as Day {
+    day : целое
+    current_prices : словарь цен
+    price_scenario_id : строка
+    demand_scenario_id : строка
+  }
+}
+
+package "Решения текущего дня" {
+  entity "Закупка" as Purchase {
+    product_id : строка
+    amount : кг, шаг purchase_step
+  }
+
+  entity "Меню дня" as Menu {
+    dish_ids : список, без повторов
+  }
+
+  entity "Производственный план" as Production {
+    dish_id : строка
+    portions : целое >= 0
+  }
+
+  entity "Рекомендация дня" as Recommendation {
+    purchases
+    menu
+    portions
+    expected_profit
+  }
+}
+
+package "Результаты" {
+  entity "Результат игрового дня" as DayResult {
+    day : целое
+    purchases
+    menu
+    portions
+    sold
+    revenue : руб.
+    purchase_cost : руб.
+    holding_cost : руб.
+    daily_cost : руб.
+    penalty : руб.
+    profit : руб.
+    budget : руб.
+    remaining_stocks
+    stars : 0..3
+  }
+
+  entity "Итоги недели" as Summary {
+    outcome
+    days_played
+    initial_budget
+    final_budget
+    total_profit
+    total_revenue
+    total_sold
+    total_stars
+    achievements
+  }
+
+  entity "Достижение" as Achievement {
+    name : строка
+    description : строка
+  }
+}
+
+Config ||--|| Settings
+Config ||--|{ Product
+Config ||--|{ Dish
+Config ||--|{ PriceScenario
+Config ||--|{ DemandScenario
+Dish ||--|{ Recipe
+Product ||--o{ Recipe
+
+Game ||--|| Config
+Game ||--|| State
+Game ||--o{ DayResult
+Game ||--o| Day
+State ||--|{ Stock
+Stock }o--|| Product
+Day }o--|| PriceScenario
+Day }o--|| DemandScenario
+
+Day ||--|{ Purchase
+Day ||--|| Menu
+Day ||--o{ Production
+Day ||--o| Recommendation
+Purchase }o--|| Product
+Menu }o--o{ Dish
+Production }o--|| Dish
+
+DayResult }o--|| Day
+Summary ||--o{ DayResult
+Summary ||--o{ Achievement
+@enduml

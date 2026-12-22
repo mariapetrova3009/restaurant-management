@@ -4,7 +4,7 @@ from collections import deque
 import pygame
 
 from game import RestaurantGame
-from models import get_dishes, recipe_matrix, scenario_demand
+from models import get_dishes, load_data, recipe_matrix, scenario_demand
 from simplex import optimize_production
 from annealing import optimize_menu, menu_penalty
 from solver import apply_purchases, calculate_purchase_cost
@@ -348,10 +348,11 @@ class RestaurantInterface:
             50, 120, 1180, 580
         )
 
+        settings = (self.game.data if self.game else load_data())["settings"]
         rules = [
             "Вы управляете небольшим рестораном.",
-            "Стартовый бюджет — 30 000 рублей.",
-            "Игра продолжается семь игровых дней.",
+            f"Стартовый бюджет — {int(settings['initial_budget'])} рублей.",
+            f"Игра продолжается {settings['days']} игровых дней.",
             "",
             "Каждый день состоит из трёх этапов:",
             "",
@@ -359,8 +360,8 @@ class RestaurantInterface:
             "2. Составление меню — имитация отжига.",
             "3. Приготовление блюд — симплекс-метод.",
             "",
-            "В меню может быть не более четырёх блюд.",
-            "Кухня может приготовить до 100 порций в день.",
+            f"В меню может быть не более {settings['menu_limit']} блюд.",
+            f"Кухня может приготовить до {settings['kitchen_capacity']} порций в день.",
             "Спрос и закупочные цены могут изменяться.",
             "",
             "Используйте рекомендации алгоритмов",
@@ -551,7 +552,8 @@ class RestaurantInterface:
 
         else:
 
-            self.show_error("В меню можно выбрать не более четырёх блюд")
+            limit = self.game.data["settings"]["menu_limit"]
+            self.show_error(f"В меню можно выбрать не более {limit} блюд")
 
             return
 
@@ -634,10 +636,11 @@ class RestaurantInterface:
     def change_portions(self, dish_id, direction):
 
         count = self.portions.get(dish_id, 0)
+        capacity = self.game.data["settings"]["kitchen_capacity"]
 
         self.portions[dish_id] = max(
             0,
-            min(100, count + direction)
+            min(capacity, count + direction)
         )
 
         self.error = ""
